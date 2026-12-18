@@ -1,5 +1,5 @@
 /* مذاق — عامل خدمة بسيط: بيحفظ هيكل التطبيق عشان يفتح أوفلاين */
-var CACHE = 'mazaq-shell-v2';
+var CACHE = 'mazaq-shell-v3';
 var ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
