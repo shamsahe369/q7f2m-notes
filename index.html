@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>مذاق — ربحية المنيو</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <!-- Open Graph / مشاركة اللينك -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="مذاق">
@@ -400,6 +400,184 @@ body.cm-on{overflow:hidden}
   table.p-t.mtxp{font-size:7.6pt}
   table.p-t.mtxp th,table.p-t.mtxp td{padding:3px 3px}
 }
+@media print{
+  #toast{display:none!important}
+}
+
+/* =========================================================
+   v4 — كميات اليوم (مبيعات الصنف) والأرقام الحقيقية
+   ========================================================= */
+.qtop{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);margin-top:14px}
+.qnav{width:42px;height:42px;border-radius:12px;background:#f5f5f7;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.qnav:active{background:#e8e8ed}
+.qnav:disabled{opacity:.3}
+.qdate-t{flex:1;min-width:0;text-align:center;line-height:1.35}
+.qdate-t b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qdate-t span{display:block;font-size:11.5px;color:var(--dim)}
+.qdate-t span.today{color:var(--accent);font-weight:600}
+.qseg{margin-top:10px}
+.qdt{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:#fff;
+  padding:10px 12px;color:var(--ink);margin-top:10px;font-size:15px;font-family:var(--font)}
+.qdt:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.qprog{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+  margin-top:12px;box-shadow:var(--shadow)}
+.qprog .t{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.qprog .t b{font-size:16px;font-weight:700;color:var(--ink);direction:ltr;font-variant-numeric:tabular-nums}
+.qprog .t .sm{margin-inline-start:auto;font-size:11.5px;color:var(--dim)}
+.qbar-b{height:5px;border-radius:999px;background:#eeeef2;overflow:hidden;margin-top:9px}
+.qbar-b i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .2s}
+.qsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:0 12px;margin-top:12px;box-shadow:var(--shadow)}
+.qsearch .qi{color:var(--dim);display:flex;flex:none}
+.qsearch input{flex:1;min-width:0;width:100%;min-height:48px;border:0;background:none;padding:0;font-size:15px;color:var(--ink)}
+.qsearch input:focus{outline:none}
+.qsearch input::placeholder{color:#a1a1a6;font-size:14px}
+.qrow{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:8px 11px;margin-top:8px;box-shadow:var(--shadow)}
+.qrow.on{border-color:#cfe0f7}
+.qrow:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.qnm{flex:1;min-width:0}
+.qnm .n{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.qnm .s{display:block;font-size:11px;color:var(--dim);margin-top:2px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.qnm .s .pos{color:var(--good);font-weight:600}
+.qnm .s .neg{color:var(--bad);font-weight:600}
+.qzero{min-height:40px;padding:0 9px;border-radius:11px;background:#f5f5f7;color:var(--muted);
+  font-size:11.5px;font-weight:600;flex:none}
+.qzero:active{background:#e8e8ed}
+.qzero[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.qin{width:84px;min-width:0;min-height:52px;flex:none;border:1px solid var(--line2);border-radius:13px;background:#fff;
+  text-align:center;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;
+  padding:0 6px;letter-spacing:-.02em;color:var(--ink)}
+.qin:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.qin::placeholder{color:#c7c7cc;font-weight:500;font-size:17px}
+.qempty{font-size:12.5px;color:var(--muted);text-align:center;padding:16px 8px;line-height:1.7}
+.rchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;
+  padding:2px 8px;border-radius:999px;vertical-align:middle;margin-inline-start:5px;letter-spacing:0}
+.rchip.real{background:var(--good-bg);color:var(--good)}
+.rchip.est{background:#f2f2f7;color:var(--muted)}
+.alias{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:10px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.alias .a-p{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%}
+.alias .a-ar{color:var(--line2);display:flex;flex:none}
+.alias .a-d{flex:1;min-width:0;font-size:12.5px;color:var(--muted);text-align:left;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alias .a-x{width:32px;height:32px;border-radius:9px;background:#f5f5f7;color:var(--bad);
+  display:flex;align-items:center;justify-content:center;flex:none}
+select.inp{appearance:none;-webkit-appearance:none;background:#fff;
+  background-image:none;padding-inline-end:14px}
+
+/* ---------- v4b: لصق التقرير، المقارنة، ورقة المالك ---------- */
+.nb{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.ptxt{width:100%;min-height:130px;border:1px solid var(--line2);border-radius:14px;background:#fff;
+  padding:12px 14px;font-size:14px;line-height:1.8;color:var(--ink);font-family:var(--font);resize:vertical}
+.ptxt:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.ptxt::placeholder{color:#a1a1a6;font-size:13px}
+.prow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;box-shadow:var(--shadow)}
+.prow.miss{border-color:#f0dcb8;background:#fffdf7}
+.pr-h{display:flex;align-items:center;gap:8px}
+.pr-n{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-q{width:64px;min-width:0;min-height:42px;flex:none;border:1px solid var(--line2);border-radius:10px;
+  text-align:center;font-size:16px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pr-q:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pr-x{width:32px;height:32px;border-radius:9px;background:#f5f5f7;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.pr-s{width:100%;margin-top:7px;min-height:40px;border:1px solid var(--line2);border-radius:10px;background:#fff;
+  appearance:none;-webkit-appearance:none;
+  font-size:13px;padding:6px 10px 6px 30px;color:var(--ink);font-family:var(--font);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9.5 12 15.5 18 9.5'/></svg>");
+  background-repeat:no-repeat;background-position:left 11px center;background-size:12px}
+select.inp{padding-left:34px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9.5 12 15.5 18 9.5'/></svg>");
+  background-repeat:no-repeat;background-position:left 13px center;background-size:12px}
+.bar .tr{width:22%}
+.bar .vl{width:90px}
+.prow.miss .pr-s{border-color:#e6c68c;background:#fffaf0}
+.psave{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.psave input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.cmp{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-top:10px}
+.cmp .hd,.cmp .rw{display:grid;grid-template-columns:1.3fr 1fr 1fr .9fr}
+.cmp .hd>div{background:#f7f7fa;font-size:11px;color:var(--dim);font-weight:600;padding:9px 5px;text-align:center}
+.cmp .hd>div:first-child{text-align:right;padding-inline-start:12px}
+.cmp .rw>div{padding:11px 5px;font-size:13px;text-align:center;border-top:1px solid var(--line);
+  direction:ltr;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em}
+.cmp .rw>div:first-child{direction:rtl;text-align:right;padding-inline-start:12px;font-weight:500;
+  color:var(--muted);font-size:12px;letter-spacing:0}
+.cmp .up{color:var(--good)} .cmp .dn{color:var(--bad)}
+.osheet{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px 20px;margin-top:14px;
+  box-shadow:0 2px 16px rgba(0,0,0,.05)}
+.o-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.o-brand{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.o-brand .dot{width:26px;height:26px;border-radius:9px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.o-date{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.o-title{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:20px;line-height:1.4}
+.o-hero{margin-top:16px}
+.o-k{font-size:12px;color:var(--muted)}
+.o-v{font-size:clamp(34px,11vw,44px);font-weight:700;color:var(--accent);letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.2;white-space:nowrap;direction:rtl;text-align:right}
+.o-v.neg{color:var(--bad)}
+.o-v .n{unicode-bidi:isolate;direction:ltr;letter-spacing:-.03em}
+.o-v .u{font-size:.4em;font-weight:600;color:var(--muted);margin-inline-start:.24em;letter-spacing:0}
+.o-s{font-size:12px;color:var(--dim);margin-top:9px;line-height:1.6}
+.dseg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dseg button{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px 0;font:inherit;
+  font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.dseg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.scn{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.scn button{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:9px 2px;font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;gap:3px;align-items:center}
+.scn button b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.scn button span{font-size:11.5px;color:var(--dim);direction:ltr;font-variant-numeric:tabular-nums}
+.scn button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.scn button[aria-pressed="true"] b{color:var(--accent)}
+.o-bd{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.o-bd .r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0;font-size:12.5px;color:var(--muted)}
+.o-bd .r b{font-weight:600;color:var(--ink);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.o-bd .r.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.o-bd .r.tot b{font-weight:700;color:var(--accent)}
+.o-sec{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.02em;margin-top:26px;
+  padding-bottom:9px;border-bottom:1px solid var(--line)}
+.o-row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.o-row:last-child{border-bottom:0}
+.o-row .n{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.35}
+.o-row .q{font-size:11.5px;color:var(--dim);white-space:nowrap;direction:ltr}
+.o-row .v{font-size:17px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.o-row .v.pos{color:var(--good)} .o-row .v.neg{color:var(--bad)}
+.o-none{font-size:13px;color:var(--muted);padding:16px 0;line-height:1.7}
+.o-act{margin-top:26px;background:#f6faff;border:1px solid #dbe9fb;border-radius:18px;padding:17px}
+.o-act .k{font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.o-act .t{font-size:15px;font-weight:600;line-height:1.65;margin-top:8px}
+.o-act .v{font-size:25px;font-weight:700;color:var(--good);direction:ltr;font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;margin-top:10px}
+.o-act .v span{font-size:12px;color:var(--muted);font-weight:500;direction:rtl;letter-spacing:0}
+.o-foot{font-size:10.5px;color:var(--dim);margin-top:22px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+.otool{display:flex;gap:8px;margin-top:12px}
+.pr-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pr-f{display:block;min-width:0}
+.pr-f>span{display:block;font-size:10.5px;color:var(--dim);margin-bottom:4px}
+.pr-f .pr-q{width:100%}
+.pr-qn{font-size:11.5px;color:var(--dim);direction:ltr;flex:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(96px + env(safe-area-inset-bottom));
+  background:#1d1d1f;color:#fff;font-size:13px;font-weight:500;padding:11px 16px;border-radius:999px;z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.otool .btn{min-height:46px;font-size:14px}
+#tabs button{font-size:10.5px;gap:4px;min-height:58px;padding:0 2px}
+@media print{
+  #print-area .osheet{border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+  #print-area .o-v{font-size:34pt}
+  #print-area .o-title{font-size:16pt;margin-top:10pt}
+  #print-area .o-sec{margin-top:16pt}
+  #print-area .o-row{padding:8pt 0}
+  #print-area .o-act{margin-top:16pt;page-break-inside:avoid}
+}
+
+
 </style>
 </head>
 <body>
@@ -438,11 +616,23 @@ body.cm-on{overflow:hidden}
     </svg>
     الأطباق
   </button>
+  <button data-act="go" data-screen="qty">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.6 3.8 7.9 20.2"/><path d="M16.1 3.8 14.4 20.2"/><path d="M4.4 8.6h15.4"/><path d="M3.8 15.4h15.4"/>
+    </svg>
+    الكميات
+  </button>
   <button data-act="go" data-screen="analysis">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20h16"/><path d="M7.5 20v-5.5"/><path d="M12 20V7"/><path d="M16.5 20v-9"/>
     </svg>
     التحليل
+  </button>
+  <button data-act="go" data-screen="owner">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3.6h9l4 4v12.8H6z"/><path d="M9 12.6h6"/><path d="M9 16.4h4"/>
+    </svg>
+    ورقة المالك
   </button>
   <button data-act="go" data-screen="recommend">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -512,7 +702,13 @@ var ICON_PATHS = {
   gear: '<path d="M4 7h8"/><path d="M17 7h3"/><path d="M4 17h3"/><path d="M12 17h8"/><circle cx="14.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/>',
   chevronLeft: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
   chevronDown: '<path d="M6 9.5 12 15.5 18 9.5"/>',
-  arrowLeft: '<path d="M19.5 12H4.5"/><path d="M10.5 6 4.5 12l6 6"/>'
+  arrowLeft: '<path d="M19.5 12H4.5"/><path d="M10.5 6 4.5 12l6 6"/>',
+  search: '<circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.2 4.2"/>',
+  hash: '<path d="M9.6 3.8 7.9 20.2"/><path d="M16.1 3.8 14.4 20.2"/><path d="M4.4 8.6h15.4"/><path d="M3.8 15.4h15.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.3"/><path d="M12 7.6V12l3 1.8"/>',
+  img: '<rect x="3.6" y="5" width="16.8" height="14" rx="2.6"/><circle cx="9" cy="10.4" r="1.5"/><path d="M4.6 17.2 9.6 12.4l3 3 2.4-2.4 4.4 4.4"/>',
+  pdf: '<path d="M7 3.6h6.6l4.4 4.4V20.4H7z"/><path d="M13.6 3.6V8h4.4"/>'
+
 };
 
 function icon(name, size, sw) {
@@ -524,7 +720,7 @@ function icon(name, size, sw) {
 
 var KEY = 'mazaq.v2';
 var KEY_V1 = 'mazaq.v1';
-var UNITS = ['كجم', 'جرام', 'لتر', 'مل', 'قطعة', 'علبة', 'رغيف', 'حزمة'];
+var UNITS = ['جم', 'كجم', 'مل', 'لتر', 'قطعة'];
 
 /* مصاريف المكان والتوصيل: أرقام مقترحة، وكلها قابلة للتعديل من الإعدادات */
 var DEFAULT_STATE = {
@@ -534,8 +730,11 @@ var DEFAULT_STATE = {
   oh: { labor: 18, rent: 10, util: 4, other: 3 },
   comm: 25,
   pack: 2,
+  delivShare: null,
   quickQ: 8,
   cmPlus: 0,
+  qty: {},
+  aliases: [],
   dishes: [],
   example: false,
   screen: 'dishes'
@@ -649,6 +848,8 @@ function loadState() {
     s.pack = p.pack == null ? 2 : num(p.pack);
     s.quickQ = p.quickQ == null ? 8 : num(p.quickQ);
     s.cmPlus = p.cmPlus == null ? 0 : num(p.cmPlus);
+    s.delivShare = (p.delivShare === null || p.delivShare === undefined || p.delivShare === '') ? null : num(p.delivShare);
+    if (s.delivShare !== null && (!isFinite(s.delivShare) || s.delivShare < 0 || s.delivShare > 100)) s.delivShare = null;
     var oh = p.oh || {};
     s.oh = {
       labor: oh.labor == null ? 18 : num(oh.labor),
@@ -656,8 +857,14 @@ function loadState() {
       util: oh.util == null ? 4 : num(oh.util),
       other: oh.other == null ? 3 : num(oh.other)
     };
-    s.screen = (s.screen === 'analysis' || s.screen === 'recommend') ? s.screen : 'dishes';
+    s.screen = (s.screen === 'analysis' || s.screen === 'recommend' || s.screen === 'qty' || s.screen === 'owner') ? s.screen : 'dishes';
     s.example = !!s.example;
+    s.qty = normQty(p.qty);
+    s.aliases = Array.isArray(p.aliases) ? p.aliases.filter(function (a) {
+      return a && a.pos && a.dishId;
+    }).map(function (a) {
+      return { id: a.id || uid(), pos: String(a.pos), dishId: String(a.dishId) };
+    }) : [];
     return s;
   } catch (e) { return base; }
 }
@@ -698,12 +905,31 @@ function ohTotal() {
 }
 function commPct() { return num(S.comm) / 100; }
 function packCost() { return num(S.pack); }
+/* نسبة التوصيل من المبيعات: رقم بيدخله صاحب المطعم، ومفيش رقم افتراضي مكانه */
+function shareOK() {
+  var v = S.delivShare;
+  if (v === null || v === undefined || v === '') return false;
+  var n = num(v);
+  return isFinite(n) && n >= 0 && n <= 100;
+}
+function sharePct() { return shareOK() ? num(S.delivShare) : null; }
 
 /* ---------- الحساب ---------- */
-/* تكلفة الطبق = مجموع (كمية المكوّن × سعر وحدته) */
+/* سعر المكوّن بيتكتب للكيلو أو للتر أو للقطعة، والكمية بالوحدة اللي بيختارها.
+   التحويل داخلي: 250 جم بسعر كيلو 320 = 80 جنيه. */
+function priceBasis(u) {
+  if (u === 'جم' || u === 'كجم') return 'كجم';
+  if (u === 'مل' || u === 'لتر') return 'لتر';
+  return 'قطعة';
+}
+function basisLabel(u) { return priceBasis(u) === 'كجم' ? 'كيلو' : priceBasis(u); }
+function perWord(lbl) { return lbl.charAt(0) === 'ل' ? 'لل' + lbl.slice(1) : 'لل' + lbl; }
+function unitDiv(u) { return (u === 'جم' || u === 'مل') ? 1000 : 1; }
+function ingCost(i) { return r2(num(i.qty) * num(i.price) / unitDiv(i.unit)); }
+/* تكلفة الطبق = مجموع تكلفة مكوناته */
 function dishCost(d) {
   var t = 0;
-  for (var i = 0; i < d.ing.length; i++) t += num(d.ing[i].qty) * num(d.ing[i].price);
+  for (var i = 0; i < d.ing.length; i++) t += ingCost(d.ing[i]);
   return r2(t);
 }
 
@@ -726,7 +952,8 @@ function chan(d, ch) {
     ch: ch, price: price, cost: cost, q: q,
     commission: commission, pack: pack, contrib: contrib, oh: oh, net: net,
     fc: price > 0 ? r2(cost / price * 100) : null,
-    monthNet: net === null ? null : r2(net * q * S.days),
+    monthNet: net === null ? null : r2(r2(price * q * S.days) - r2(cost * q * S.days) -
+      r2(commission * q * S.days) - r2(pack * q * S.days) - r2(oh * q * S.days)),
     monthRev: r2(price * q * S.days),
     monthCommission: r2(commission * q * S.days),
     monthPack: r2(pack * q * S.days),
@@ -818,11 +1045,184 @@ function totals() {
   return {
     rows: rows,
     revenue: r2(rev), food: r2(food), commission: r2(commission), pack: r2(pack), oh: r2(oh),
-    net: r2(net), fc: rev > 0 ? r2(food / rev * 100) : null,
+    net: r2(r2(rev) - r2(food) - r2(commission) - r2(pack) - r2(oh)), fc: rev > 0 ? r2(food / rev * 100) : null,
     qD: qD, qV: qV, revD: r2(revD), revV: r2(revV), netD: r2(netD), netV: r2(netV),
     losing: losing, missing: missing, split: split, count: S.dishes.length
   };
 }
+/* =========================================================
+   v4 — كميات اليوم (من تقرير مبيعات الصنف)
+   كل اللي بيتسجل هنا كميات بس. مفيش مبالغ ولا إجماليات من التقرير.
+   ========================================================= */
+var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+var AR_WDAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function dateToKey(dt) { return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
+function keyToDate(k) {
+  var p = String(k || '').split('-');
+  var dt = new Date(num(p[0]) || 2000, (num(p[1]) || 1) - 1, num(p[2]) || 1);
+  return isFinite(dt.getTime()) ? dt : new Date();
+}
+function todayKey() { return dateToKey(new Date()); }
+function addDays(k, n) { var dt = keyToDate(k); dt.setDate(dt.getDate() + n); return dateToKey(dt); }
+function dayLabel(k) {
+  var dt = keyToDate(k);
+  return AR_WDAYS[dt.getDay()] + ' ' + dt.getDate() + ' ' + AR_MONTHS[dt.getMonth()];
+}
+function shortLabel(k) {
+  var dt = keyToDate(k);
+  return dt.getDate() + ' ' + AR_MONTHS[dt.getMonth()];
+}
+
+function dayQty(key) { return (S.qty && S.qty[key]) ? S.qty[key] : null; }
+function qtyOf(key, id) {
+  var day = dayQty(key);
+  return (day && Object.prototype.hasOwnProperty.call(day, id)) ? num(day[id]) : null;
+}
+function setQty(key, id, v) {
+  if (!S.qty) S.qty = {};
+  if (!S.qty[key]) S.qty[key] = {};
+  if (v === null || v === undefined || v === '') delete S.qty[key][id];
+  else S.qty[key][id] = num(v);
+  if (!Object.keys(S.qty[key]).length) delete S.qty[key];
+  save();
+}
+function rangeKeys(from, to) {
+  var out = [], k = from, guard = 0;
+  while (guard++ < 400) { out.push(k); if (k === to) break; k = addDays(k, 1); }
+  return out;
+}
+function normQty(q) {
+  var out = {};
+  if (!q || typeof q !== 'object') return out;
+  for (var k in q) {
+    if (!Object.prototype.hasOwnProperty.call(q, k)) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+    var day = q[k], nd = {}, any = false;
+    if (day && typeof day === 'object') {
+      for (var id in day) {
+        if (!Object.prototype.hasOwnProperty.call(day, id)) continue;
+        var v = num(day[id]);
+        if (isFinite(v) && v >= 0) { nd[id] = v; any = true; }
+      }
+    }
+    if (any) out[k] = nd;
+  }
+  return out;
+}
+
+/* الفترة اللي بتبان في التحليل */
+var qv = { mode: 'day', anchor: todayKey(), est: false };
+function qvRange() {
+  var n = qv.mode === '7' ? 7 : (qv.mode === '30' ? 30 : 1);
+  var to = qv.anchor, from = addDays(to, -(n - 1));
+  return { from: from, to: to, days: n, keys: rangeKeys(from, to) };
+}
+function rangeLabel(r) {
+  if (r.days === 1) return dayLabel(r.from);
+  return 'من ' + shortLabel(r.from) + ' لـ ' + shortLabel(r.to);
+}
+function qtyTotal(keys) {
+  var t = 0;
+  for (var i = 0; i < keys.length; i++) {
+    var day = dayQty(keys[i]);
+    if (!day) continue;
+    for (var id in day) if (Object.prototype.hasOwnProperty.call(day, id)) t += num(day[id]);
+  }
+  return r2(t);
+}
+function enteredCount(key) {
+  var n = 0;
+  for (var i = 0; i < S.dishes.length; i++) if (qtyOf(key, S.dishes[i].id) !== null) n++;
+  return n;
+}
+
+/* صافي الطبق الواحد بعد توزيع الكمية على الصالة والتوصيل بنسبة تقديراتك */
+function unitSplit(d) {
+  var cd = (hasCh(d, 'dine') && num(d.priceDine) > 0) ? chan(d, 'dine') : null;
+  var cv = (hasCh(d, 'deliv') && num(d.priceDeliv) > 0) ? chan(d, 'deliv') : null;
+  var wV = 0;
+  if (cv) {
+    if (cd) { var s = num(d.qD) + num(d.qV); wV = shareOK() ? num(S.delivShare) / 100 : (s > 0 ? num(d.qV) / s : 0); }
+    else wV = 1;
+  }
+  return { cd: cd, cv: cv, wV: wV };
+}
+function unitNet(d) {
+  var u = unitSplit(d), n = 0;
+  if (u.cd) n += (u.cd.net || 0) * (1 - u.wV);
+  if (u.cv) n += (u.cv.net || 0) * u.wV;
+  return r2(n);
+}
+
+/* كمية حقيقية لطبق واحد على فترة */
+function dishReal(d, keys) {
+  var qty = 0, entered = false;
+  for (var i = 0; i < keys.length; i++) {
+    var v = qtyOf(keys[i], d.id);
+    if (v !== null) { qty += v; entered = true; }
+  }
+  qty = r2(qty);
+  var u = unitSplit(d);
+  var qV = r2(qty * u.wV), qD = r2(qty - qV);
+  var rev = 0, revD = 0, revV = 0, netD = 0, netV = 0, comm = 0, pack = 0, oh = 0;
+  if (u.cd) { revD = r2(u.cd.price * qD); netD = r2((u.cd.net || 0) * qD); oh += u.cd.oh * qD; rev += revD; }
+  if (u.cv) { revV = r2(u.cv.price * qV); netV = r2((u.cv.net || 0) * qV); oh += u.cv.oh * qV; comm += u.cv.commission * qV; pack += u.cv.pack * qV; rev += revV; }
+  var food = r2(dishCost(d) * qty);
+  var net = r2(rev - food - comm - pack - oh);
+  return {
+    d: d, name: d.name, qty: qty, entered: entered, qD: qD, qV: qV,
+    revenue: r2(rev), food: food, commission: r2(comm), pack: r2(pack), oh: r2(oh),
+    commissionRaw: comm, packRaw: pack, ohRaw: oh,
+    net: net, netD: netD, netV: netV, revD: revD, revV: revV,
+    netPer: qty > 0 ? r2(net / qty) : unitNet(d),
+    noPrice: !u.cd && !u.cv,
+    split: !!(u.cd && u.cv && (u.cd.net || 0) > 0 && (u.cv.net || 0) < 0)
+  };
+}
+
+function realTotals(keys) {
+  var out = {
+    rows: [], revenue: 0, food: 0, commission: 0, pack: 0, oh: 0, net: 0, qty: 0,
+    revD: 0, revV: 0, netD: 0, netV: 0, entered: 0, missing: 0, split: 0, splitNet: 0,
+    count: S.dishes.length
+  };
+  for (var i = 0; i < S.dishes.length; i++) {
+    var rec = dishReal(S.dishes[i], keys);
+    out.rows.push(rec);
+    out.revenue += rec.revenue; out.food += rec.food;
+    out.commission += rec.commissionRaw; out.pack += rec.packRaw; out.oh += rec.ohRaw;
+    out.net += rec.net; out.qty += rec.qty;
+    out.revD += rec.revD; out.revV += rec.revV; out.netD += rec.netD; out.netV += rec.netV;
+    if (rec.entered) out.entered++; else out.missing++;
+    if (rec.entered && rec.split) { out.split++; out.splitNet += rec.netV; }
+  }
+  out.revenue = r2(out.revenue); out.food = r2(out.food); out.commission = r2(out.commission);
+  out.pack = r2(out.pack); out.oh = r2(out.oh); out.qty = r2(out.qty);
+  out.net = r2(out.revenue - out.food - out.commission - out.pack - out.oh);
+  out.revD = r2(out.revD); out.revV = r2(out.revV); out.netD = r2(out.netD); out.netV = r2(out.netV);
+  out.splitNet = r2(out.splitNet);
+  out.fc = out.revenue > 0 ? r2(out.food / out.revenue * 100) : null;
+  return out;
+}
+
+/* أسامي الكاشير */
+function normAr(s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[^\w\u0600-\u06FF\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function aliasText(id) {
+  var out = [];
+  for (var i = 0; i < (S.aliases || []).length; i++) if (S.aliases[i].dishId === id) out.push(S.aliases[i].pos);
+  return out.join(' ');
+}
+function dishName(id) { var d = findDish(id); return d ? d.name : ''; }
+
 /* =========================================================
    الرسم على الشاشة — v3
    ========================================================= */
@@ -860,11 +1260,13 @@ function render() {
       '<button data-act="clearExample">امسح المثال وابدأ من الأول</button></div></div>';
   }
   if (S.screen === 'analysis') html += viewAnalysis();
+  else if (S.screen === 'qty') html += viewQty();
+  else if (S.screen === 'owner') html += viewOwner();
   else if (S.screen === 'recommend') html += viewRecommend();
   else html += viewDishes();
 
   app.innerHTML = html;
-  document.getElementById('print-area').innerHTML = buildPrint();
+  document.getElementById('print-area').innerHTML = (S.screen === 'owner') ? ownerSheetHTML(true) : buildPrint();
 
   if (cmOpen) {
     cmEl.classList.add('on');
@@ -910,16 +1312,16 @@ function splitLossMonth(rows) {
 }
 
 /* ---------- البلوك اللي فوق ---------- */
-function heroBlock(t) {
+function heroBlock(t, chip) {
   return '<div class="hero">' +
-    '<div class="k">صافي ربح المنيو في الشهر</div>' +
+    '<div class="k">صافي ربح المنيو في الشهر' + (chip || '') + '</div>' +
     '<div class="v" style="color:' + (t.net < 0 ? 'var(--bad)' : 'var(--accent)') + '">' + fmtMoney(t.net) + '<span class="cur">ج.م</span></div>' +
     '<div class="s">' + dishCount(t.count) + ' · بعد المكونات والتوصيل ومصاريف المكان</div>' +
     '</div>';
 }
-function bucketsHTML(t) {
+function bucketsHTML(t, revLabel) {
   return '<div class="bk">' +
-    '<div><span class="k">البيع في الشهر</span><span class="v">' + fmtMoney(t.revenue) + '</span></div>' +
+    '<div><span class="k">' + (revLabel || 'البيع في الشهر') + '</span><span class="v">' + fmtMoney(t.revenue) + '</span></div>' +
     '<div><span class="k">− المكونات</span><span class="v">' + fmtMoney(t.food) + '</span></div>' +
     '<div><span class="k">− عمولة وتغليف</span><span class="v">' + fmtMoney(r2(t.commission + t.pack)) + '</span></div>' +
     '<div><span class="k">− مصاريف المكان</span><span class="v">' + fmtMoney(t.oh) + '</span></div>' +
@@ -1033,7 +1435,9 @@ function viewDishes() {
     return '<div class="card empty" style="margin-top:16px"><div class="big">' + icon('dish', 30) + '</div>' +
       '<h3>ابدأ بمنيو المطعم</h3>' +
       '<p>اقعد مع العميل واكتب اسم الطبق وسعر البيع وتكلفة المكونات. مذاق بيحسب الباقي لوحده، وبيقولك الطبق ده بيكسب ولا بيخسر.</p>' +
-      '<button class="btn primary" data-act="client">' + icon('plus', 20, 2) + 'ابدأ إدخال منيو مع العميل</button>' +
+      '<button class="btn primary" data-act="go" data-screen="qty">' + icon('hash', 20, 2) + 'ابدأ منيو من تقرير مبيعات الصنف</button>' +
+      '<div style="height:10px"></div>' +
+      '<button class="btn ghost" data-act="client">' + icon('plus', 20, 2) + 'ابدأ إدخال منيو مع العميل</button>' +
       '<div style="height:10px"></div>' +
       '<button class="btn ghost" data-act="add">' + icon('edit', 18) + 'أضف طبق بالتفصيل</button>' +
       '<div style="height:10px"></div>' +
@@ -1041,8 +1445,12 @@ function viewDishes() {
       '<div class="hint" style="text-align:center;margin-top:14px">المثال 5 أطباق بأسعار السوق المصري، وفيه 3 أطباق بتخسر في التوصيل — عشان تشوف الشاشات شغالة. تقدر تمسحه في أي وقت.</div>' +
       '</div>';
   }
-  var out = '<section class="pl">' + heroBlock(t) + bucketsHTML(t) + splitRowHTML(t) + '</section>';
+  var entToday = enteredCount(todayKey());
+  var out = '<section class="pl">' + heroBlock(t, '<span class="rchip est">تقديري</span>') + bucketsHTML(t) + splitRowHTML(t) + '</section>';
   out += '<button class="btn primary cta" data-act="client">' + icon('plus', 20, 2) + 'ابدأ إدخال منيو مع العميل</button>';
+  out += '<button class="btn ghost" style="margin-top:10px;min-height:50px;font-size:15px" data-act="go" data-screen="qty">' +
+    icon('hash', 18) + 'سجّل كميات اليوم' + (entToday ? ' · ' + fmt(entToday) + ' اتسجلوا' : '') + '</button>';
+  if (entToday) out += '<div class="hint" style="margin:8px 4px 0">فيه كميات حقيقية مسجلة النهاردة — التحليل بقى بيحسب منها.</div>';
   out += '<div class="sec-title">الأطباق — الأخطر الأول</div>';
   var rows = sortByRisk(t.rows);
   for (var i = 0; i < rows.length; i++) out += dishCard(rows[i]);
@@ -1052,7 +1460,7 @@ function viewDishes() {
 }
 
 /* ---------- شاشة التحليل ---------- */
-function viewAnalysis() {
+function analysisEst() {
   var t = totals();
   if (!S.dishes.length) {
     return '<div class="card empty" style="margin-top:16px"><div class="big">' + icon('chart', 30) + '</div><h3>مفيش أطباق لسه</h3>' +
@@ -1061,6 +1469,17 @@ function viewAnalysis() {
   }
   var rows = sortByRisk(t.rows);
   var out = '';
+
+  var rq = realTotals(qvRange().keys);
+  if (rq.entered > 0) {
+    out += '<div class="banner info"><span class="bi">' + icon('hash', 18) + '</span><div><b>فيه كميات حقيقية للفترة دي</b>' +
+      'الأرقام اللي تحت تقديرية على عدد الطلبات اللي كتبته. التحليل الحقيقي بيحسب من كميات تقرير مبيعات الصنف.<br>' +
+      '<button data-act="qView" data-real="1">شوف التحليل الحقيقي</button></div></div>';
+  } else {
+    out += '<div class="banner"><span class="bi">' + icon('info', 18) + '</span><div><b>الأرقام دي تقديرية</b>' +
+      'محسوبة على عدد الطلبات اللي كتبته لكل طبق، مش على كميات فعلية. سجّل كميات اليوم عشان التحليل يبقى حقيقي.<br>' +
+      '<button data-act="go" data-screen="qty">سجّل كميات اليوم</button></div></div>';
+  }
 
   out += '<div class="sec-title" style="margin-top:16px">من البيع للصافي</div>';
   out += '<button class="audit" data-act="toggleAudit" aria-expanded="false">' +
@@ -1134,6 +1553,141 @@ function viewAnalysis() {
   out += '<div style="height:10px"></div><button class="btn primary" data-act="go" data-screen="recommend">' + icon('arrowUp', 20, 2) + 'شوف التوصيات</button>';
   out += '<div class="foot-note">مصاريف المكان (' + pct(ohTotal()) + ') والعمولة ' + pct(num(S.comm)) +
     ' والتغليف ' + money(packCost()) + ' من الإعدادات. غيّرها لو أرقامك مختلفة.</div>';
+  return out;
+}
+
+/* ---------- شريط الفترة ---------- */
+function periodBar(rng) {
+  var atToday = qv.anchor >= todayKey();
+  return '<div class="qtop">' +
+    '<button class="qnav" data-act="qPrev" aria-label="الفترة اللي فاتت"><span style="display:flex;transform:scaleX(-1)">' + icon('chevronLeft', 18, 2) + '</span></button>' +
+    '<div class="qdate-t"><b>' + rangeLabel(rng) + '</b><span>' + (rng.days === 1 ? (qv.anchor === todayKey() ? 'النهاردة' : 'يوم واحد') : 'آخر ' + fmt(rng.days) + ' يوم') + '</span></div>' +
+    '<button class="qnav" data-act="qNext" aria-label="الفترة اللي بعدها"' + (atToday ? ' disabled' : '') + '><span style="display:flex">' + icon('chevronLeft', 18, 2) + '</span></button>' +
+    '</div>' +
+    '<div class="seg qseg">' +
+      '<button data-act="qMode" data-mode="day" aria-pressed="' + (qv.mode === 'day') + '">اليوم</button>' +
+      '<button data-act="qMode" data-mode="7" aria-pressed="' + (qv.mode === '7') + '">٧ أيام</button>' +
+      '<button data-act="qMode" data-mode="30" aria-pressed="' + (qv.mode === '30') + '">٣٠ يوم</button>' +
+    '</div>';
+}
+
+/* ---------- التحليل: حقيقي أو تقديري ---------- */
+function viewAnalysis() {
+  if (!S.dishes.length) {
+    return '<div class="card empty" style="margin-top:16px"><div class="big">' + icon('chart', 30) + '</div><h3>مفيش أطباق لسه</h3>' +
+      '<p>ضيف أطباقك الأول، وبعدها هنا هتشوف المنيو كله في نظرة واحدة: مين بيكسب ومين بيخسر، في الصالة وفي التوصيل.</p>' +
+      '<button class="btn primary" data-act="client">' + icon('plus', 20, 2) + 'ابدأ إدخال منيو مع العميل</button></div>';
+  }
+  var rng = qvRange();
+  var real = realTotals(rng.keys);
+  var useReal = real.entered > 0 && !qv.est;
+  var out = '<div class="seg qseg" style="margin-top:14px">' +
+    '<button data-act="qView" data-real="1" aria-pressed="' + (useReal ? 'true' : 'false') + '">حقيقي</button>' +
+    '<button data-act="qView" data-real="0" aria-pressed="' + (useReal ? 'false' : 'true') + '">تقديري</button>' +
+    '</div>';
+  if (useReal) out += periodBar(rng);
+  return out + (useReal ? analysisReal(real, rng) : analysisEst());
+}
+
+function analysisReal(real, rng) {
+  if (!shareOK()) {
+    var g0 = r2(real.revenue - real.food);
+    return '<div class="hero"><div class="k">الربح قبل المصاريف <span class="rchip real">حقيقي</span></div>' +
+      '<div class="v" style="color:' + (g0 < 0 ? 'var(--bad)' : 'var(--accent)') + '">' + fmtMoney(g0) + '<span class="cur">ج.م</span></div>' +
+      '<div class="s">' + rangeLabel(rng) + ' · ' + fmt(real.qty, Number.isInteger(real.qty) ? 0 : 1) + ' طبق اتباع · ' +
+      fmt(real.entered) + ' من ' + fmt(real.count) + ' طبق مسجلين</div></div>' +
+      '<div class="banner info"><span class="bi">' + icon('info', 18) + '</span><div><b>ناقص رقم واحد</b>' +
+      'حدد نسبة التوصيل من مبيعاتك عشان أحسب الصافي بعد العمولة والتغليف ومصاريف المكان.<br>' +
+      '<button data-act="shareAsk">حدد نسبة التوصيل</button></div></div>' +
+      '<div class="mini">' +
+      '<div class="card"><div class="k">البيع</div><div class="v">' + fmtMoney(real.revenue) + '</div></div>' +
+      '<div class="card"><div class="k">تكلفة المكونات</div><div class="v">' + fmtMoney(real.food) + '</div>' +
+        '<div class="hint" style="margin-top:2px">' + (real.fc === null ? '—' : pct(real.fc)) + ' من البيع</div></div>' +
+      '</div>';
+  }
+  var est = totals();
+  var out = '';
+  var perDay = rng.days > 0 ? real.net / rng.days : 0;
+
+  out += '<div class="hero"><div class="k">صافي ربح المنيو <span class="rchip real">حقيقي</span></div>' +
+    '<div class="v" style="color:' + (real.net < 0 ? 'var(--bad)' : 'var(--accent)') + '">' + fmtMoney(real.net) +
+    '<span class="cur">ج.م</span></div>' +
+    '<div class="s">' + rangeLabel(rng) + ' · ' + fmt(real.qty, Number.isInteger(real.qty) ? 0 : 1) + ' طبق اتباع · ' +
+    fmt(real.entered) + ' من ' + fmt(real.count) + ' طبق مسجلين</div>' +
+    (rng.days < num(S.days) ? '<div class="s">لو الشهر كله بنفس المعدل: ' + money(r2(perDay * num(S.days))) + '</div>' : '') +
+    '</div>';
+
+  out += bucketsHTML(real, 'البيع في الفترة');
+
+  if (real.missing) {
+    out += '<div class="banner info"><span class="bi">' + icon('info', 18) + '</span><div><b>' +
+      fmt(real.missing) + ' طبق من غير كمية في الفترة دي</b>' +
+      'مش داخلين في الحساب. سجل كميتهم عشان الصورة تبقى كاملة.<br>' +
+      '<button data-act="go" data-screen="qty">سجّل الكميات</button></div></div>';
+  }
+
+  out += '<div class="mini">' +
+    '<div class="card"><div class="k">البيع المحسوب</div><div class="v">' + fmtMoney(real.revenue) + '</div>' +
+      '<div class="hint" style="margin-top:2px">صالة ' + fmtMoney(real.revD) + ' · توصيل ' + fmtMoney(real.revV) + '</div></div>' +
+    '<div class="card"><div class="k">تكلفة المكونات</div><div class="v">' + fmtMoney(real.food) + '</div>' +
+      '<div class="hint" style="margin-top:2px">' + (real.fc === null ? '—' : pct(real.fc)) + ' من البيع</div></div>' +
+    '<div class="card"><div class="k">عمولة + تغليف</div><div class="v">' + fmtMoney(r2(real.commission + real.pack)) + '</div>' +
+      '<div class="hint" style="margin-top:2px">على كمية التوصيل بس</div></div>' +
+    '<div class="card"><div class="k">مصاريف المكان</div><div class="v">' + fmtMoney(real.oh) + '</div>' +
+      '<div class="hint" style="margin-top:2px">' + pct(ohTotal()) + ' من البيع</div></div>' +
+    '</div>';
+
+  var rows = real.rows.filter(function (x) { return x.entered; });
+  rows.sort(function (a, b) { return b.net - a.net; });
+  if (rows.length) {
+    var maxAbs = 0;
+    for (var i = 0; i < rows.length; i++) { var av = Math.abs(rows[i].net); if (av > maxAbs) maxAbs = av; }
+    out += '<div class="sec-title">الأطباق بصافي الفترة</div><div class="card" style="padding:10px 18px">';
+    for (var j = 0; j < rows.length; j++) {
+      var rr = rows[j];
+      var w = maxAbs > 0 ? Math.max(3, Math.round(Math.abs(rr.net) / maxAbs * 100)) : 0;
+      out += '<div class="bar"><div class="nm">' + esc(rr.name || 'من غير اسم') +
+        ' <span style="color:var(--dim);font-weight:500;font-size:11.5px">×' + fmt(rr.qty, Number.isInteger(rr.qty) ? 0 : 1) + '</span></div>' +
+        '<div class="tr"><i style="width:' + w + '%;background:' + (rr.net < 0 ? 'var(--bad)' : 'var(--accent)') + '"></i></div>' +
+        '<div class="vl" style="color:' + (rr.net < 0 ? 'var(--bad)' : 'var(--ink)') + '">' + signed(rr.net) + '</div></div>';
+    }
+    out += '</div>';
+    out += '<div class="hint" style="margin:8px 4px">صافي الطبق في الفترة = كمية الطبق × صافي الطبق الواحد بعد المكونات والعمولة والتغليف ومصاريف المكان.</div>';
+  }
+
+  var losers = rows.filter(function (x) { return x.net < 0; });
+  if (losers.length) {
+    losers.sort(function (a, b) { return a.net - b.net; });
+    out += '<div class="sec-title">أخطر الخسائر في الفترة</div>';
+    for (var k = 0; k < losers.length; k++) {
+      var L = losers[k];
+      out += '<div class="alert"><span class="ai">' + icon('alert', 18) + '</span><div>' +
+        '<div class="t">' + esc(L.name || 'من غير اسم') + '</div>' +
+        'بيخسر <span class="m">' + money(-L.net) + '</span> في الفترة دي على ' +
+        fmt(L.qty, Number.isInteger(L.qty) ? 0 : 1) + ' طبق اتباع' +
+        (L.qty > 0 ? ' · يعني <span class="m">' + money(-L.netPer) + '</span> كل طبق' : '') +
+        '</div></div>';
+    }
+  }
+
+  if (real.split) {
+    out += '<div class="headline"><div class="t">' + splitSentence(real.split) + '</div>' +
+      '<div class="v"><span class="nb">' + fmtMoney(real.splitNet) + '</span> ج.م</div>' +
+      '<div class="s">ده صافي التوصيل في الفترة دي للأطباق اللي بتكسب في الصالة وتخسر في التوصيل. العمولة والتغليف بياكلوا الفرق.</div></div>';
+  } else {
+    out += '<div class="headline good"><div class="t">مفيش طبق بيكسب في الصالة ويخسر في التوصيل</div>' +
+      '<div class="s">في الفترة دي، كل طبق مسجل إما بيكسب في القناتين أو خسران فيهم مع بعض.</div></div>';
+  }
+
+  out += '<div class="card"><div class="rowline"><div style="min-width:0">' +
+    '<div class="k" style="font-size:11.5px;color:var(--dim)">التقدير الشهري — مش من التقرير</div>' +
+    '<div style="font-size:20px;font-weight:600;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:3px">' +
+    fmtMoney(est.net) + ' <span style="font-size:12px;color:var(--muted);font-weight:500">ج.م</span></div></div>' +
+    '<button class="btn ghost small" data-act="qView" data-real="0">شوفه</button></div>' +
+    '<div class="hint">ده الرقم اللي التطبيق بيحسبه من عدد الطلبات اللي كتبته لكل طبق، قبل ما تسجل كميات حقيقية.</div></div>';
+
+  out += '<div style="height:4px"></div><button class="btn primary" data-act="go" data-screen="recommend">' + icon('arrowUp', 20, 2) + 'شوف التوصيات</button>';
+  out += '<div class="foot-note">الكمية الحقيقية بتتوزع على الصالة والتوصيل بنسبة عدد الطلبات اللي كتبتها للطبق. لو النسبة مختلفة في الواقع، عدّلها من «تعديل» على الطبق.</div>';
   return out;
 }
 
@@ -1319,14 +1873,14 @@ function bindClientInputs() {
    ========================================================= */
 function newQtyFor(ing, cutPct) {
   var q = num(ing.qty) * (1 - cutPct / 100);
-  if (ing.unit === 'جرام' || ing.unit === 'مل') return Math.max(1, Math.round(q / 5) * 5);
+  if (ing.unit === 'جم' || ing.unit === 'جرام' || ing.unit === 'مل') return Math.max(1, Math.round(q / 5) * 5);
   return r2(q);
 }
 
 function biggestIng(d) {
   var best = null;
   for (var i = 0; i < d.ing.length; i++) {
-    var c = num(d.ing[i].qty) * num(d.ing[i].price);
+    var c = ingCost(d.ing[i]);
     if (!best || c > best.cost) best = { ing: d.ing[i], cost: c };
   }
   return best;
@@ -1498,17 +2052,21 @@ function recCard(rec, idx) {
     }
   }
 
+  var mm = recMonthly(rec);
   var gain;
-  if (rec.q > 0) {
-    gain = '<div class="gain"><span>المكسب المتوقع</span><b>+' + fmtMoney(r2(rec.perMonth)) + '</b><span>ج.م في الشهر</span></div>';
+  if (mm.perDay > 0) {
+    gain = '<div class="gain"><span>المكسب المتوقع</span><b>+' + fmtMoney(mm.month) + '</b><span>ج.م في الشهر</span>' +
+      (mm.real ? '<span class="rchip real">على كمياتك</span>' : '<span class="rchip est">تقديري</span>') + '</div>';
+  } else if (mm.real) {
+    gain = '<div class="gain"><span>مفيش كميات للطبق ده في الفترة</span></div>';
   } else {
     gain = '<div class="gain" style="align-items:center"><span style="color:var(--warn);font-weight:700">محتاج عدد الطلبات في اليوم</span>' +
       '<button class="btn ghost small" data-act="edit" data-id="' + rec.d.id + '" style="margin-right:auto">حدد العدد</button></div>';
   }
 
-  var calc = rec.q > 0
-    ? 'الحساب: ' + money(rec.gainPer) + ' للطلب × ' + fmt(rec.q, Number.isInteger(rec.q) ? 0 : 1) + ' طلب ' +
-      (rec.ch === 'dine' ? 'صالة' : 'توصيل') + ' في اليوم × ' + fmt(S.days) + ' يوم.'
+  var calc = mm.perDay > 0
+    ? 'الحساب: ' + money(rec.gainPer) + ' للطلب × ' + fmt(mm.perDay, Number.isInteger(mm.perDay) ? 0 : 1) + ' طلب ' +
+      (rec.ch === 'dine' ? 'صالة' : 'توصيل') + ' في اليوم × ' + fmt(S.days) + ' يوم' + (mm.real ? ' (على كمياتك).' : ' (تقديري).')
     : '';
 
   return '<div class="card rec">' +
@@ -1529,6 +2087,15 @@ function viewRecommend() {
     '<div style="font-size:12px;color:var(--muted);line-height:1.6">مصاريف المكان <span class="num">' + pct(ohTotal()) + '</span> · عمولة توصيل <span class="num">' + pct(num(S.comm)) + '</span></div></div>' +
     '<button class="btn ghost small" data-act="settings">تعديل</button></div></div>';
 
+  var rq0 = realTotals(qvRange().keys);
+  if (rq0.entered > 0) {
+    out += '<div class="banner info"><span class="bi">' + icon('info', 18) + '</span><div><b>المكسب المتوقع محسوب على كمياتك الحقيقية</b>' +
+      'كميات ' + rangeLabel(qvRange()) + '. الطبق اللي من غير كمية في الفترة دي، مكسبه تقديري على عدد الطلبات اللي كتبته.</div></div>';
+  } else {
+    out += '<div class="banner"><span class="bi">' + icon('info', 18) + '</span><div><b>التوصيات دي على أرقام تقديرية</b>' +
+      'بتتحسب من عدد الطلبات اللي كتبته لكل طبق، مش من كميات تقرير مبيعات الصنف. سجّل كميات اليوم عشان المكسب يبقى حقيقي.</div></div>';
+  }
+
   if (!S.dishes.length) {
     return out + '<div class="card empty"><div class="big">' + icon('target', 30) + '</div><h3>مفيش أطباق لسه</h3>' +
       '<p>ضيف أطباقك، وهنا هتلاقي قائمة بالخطوات اللي ترفع ربح المنيو — للصالة والتوصيل كل واحد لوحده.</p>' +
@@ -1542,7 +2109,7 @@ function viewRecommend() {
 
   var top = recs.slice(0, 6);
   var sum = 0;
-  for (var i = 0; i < top.length; i++) sum += top[i].perMonth;
+  for (var i = 0; i < top.length; i++) sum += recMonthly(top[i]).month;
 
   out += '<div class="hero"><div class="k">المكسب الشهري المتوقع لو نفذت اللي تحت (ج.م)</div>' +
     '<div class="v">+' + fmtMoney(sum) + '</div>' +
@@ -1559,6 +2126,823 @@ function viewRecommend() {
   return out;
 }
 
+/* ---------- شاشة كميات اليوم ---------- */
+function contribForQty(d, v) {
+  var u = unitSplit(d);
+  var qV = r2(v * u.wV), qD = r2(v - qV);
+  var rev = 0;
+  if (u.cd) rev += r2(u.cd.price * qD);
+  if (u.cv) rev += r2(u.cv.price * qV);
+  return r2(rev - r2(dishCost(d) * v));
+}
+function netForQty(d, v) {
+  var u = unitSplit(d);
+  var qV = r2(v * u.wV), qD = r2(v - qV);
+  var rev = 0, food = 0, comm = 0, pack = 0, oh = 0;
+  if (u.cd) { rev += r2(u.cd.price * qD); oh += u.cd.oh * qD; }
+  if (u.cv) { rev += r2(u.cv.price * qV); oh += u.cv.oh * qV; comm += u.cv.commission * qV; pack += u.cv.pack * qV; }
+  food = r2(dishCost(d) * v);
+  return r2(rev - food - comm - pack - oh);
+}
+function qtyHint(d, v) {
+  if (!shareOK()) {
+    if (v === null) return '';
+    var c0 = contribForQty(d, v);
+    return '<span class="nb ' + (c0 < 0 ? 'neg' : 'pos') + '">' + signed(c0) + '</span> ج.م قبل المصاريف';
+  }
+  var per = unitNet(d);
+  if (v === null) {
+    return 'صافي الطبق <span class="nb ' + (per < 0 ? 'neg' : '') + '">' + signed(per) + '</span> ج.م';
+  }
+  var tot = netForQty(d, v);
+  return '<span class="nb ' + (tot < 0 ? 'neg' : 'pos') + '">' + signed(tot) + '</span> ج.م صافي';
+}
+
+function qtyRowHTML(d) {
+  var v = qtyOf(qv.anchor, d.id);
+  var has = v !== null;
+  return '<div class="qrow' + (has ? ' on' : '') + '" data-did="' + esc(d.id) + '">' +
+    '<div class="qnm"><span class="n">' + esc(d.name || 'من غير اسم') + '</span>' +
+    '<span class="s" id="qs_' + esc(d.id) + '">' + qtyHint(d, v) + '</span></div>' +
+    '<button class="qzero" data-act="qZero" data-id="' + esc(d.id) + '" aria-pressed="' + (has && v === 0 ? 'true' : 'false') + '" aria-label="صفر">صفر</button>' +
+    '<input class="qin" id="qi_' + esc(d.id) + '" type="text" inputmode="numeric" autocomplete="off" ' +
+      'data-id="' + esc(d.id) + '" value="' + (has ? String(v) : '') + '" placeholder="—" ' +
+      'aria-label="كمية ' + esc(d.name || '') + '">' +
+    '</div>';
+}
+
+function qtyRowsHTML(filter) {
+  var f = normAr(filter || '');
+  var out = '', shown = 0;
+  for (var i = 0; i < S.dishes.length; i++) {
+    var d = S.dishes[i];
+    if (f && normAr(d.name).indexOf(f) < 0 && normAr(aliasText(d.id)).indexOf(f) < 0) continue;
+    shown++;
+    out += qtyRowHTML(d);
+  }
+  if (!shown) out = '<div class="qempty">مفيش طبق بالاسم ده.</div>';
+  return out;
+}
+
+function qtyProgHTML() {
+  var ent = enteredCount(qv.anchor), tot = qtyTotal([qv.anchor]);
+  return '<b>' + fmt(ent) + '</b> من <b>' + fmt(S.dishes.length) + '</b> اتسجلوا' +
+    (ent ? '<span class="sm">إجمالي ' + fmt(tot, Number.isInteger(tot) ? 0 : 1) + ' طبق</span>' : '');
+}
+
+/* ---------- شاشة كميات اليوم ---------- */
+function qtyDateRow() {
+  var key = qv.anchor, isToday = key === todayKey();
+  return '<div class="qtop">' +
+    '<button class="qnav" data-act="qPrev" aria-label="اليوم اللي فات"><span style="display:flex;transform:scaleX(-1)">' + icon('chevronLeft', 18, 2) + '</span></button>' +
+    '<div class="qdate-t"><b>' + dayLabel(key) + '</b><span class="' + (isToday ? 'today' : '') + '">' + (isToday ? 'النهاردة' : 'يوم ' + shortLabel(key)) + '</span></div>' +
+    '<button class="qnav" data-act="qNext" aria-label="اليوم اللي بعده"' + (isToday ? ' disabled' : '') + '><span style="display:flex">' + icon('chevronLeft', 18, 2) + '</span></button>' +
+    '</div>';
+}
+
+function manualPanelHTML() {
+  var ent = enteredCount(qv.anchor);
+  var out = '';
+  out += '<div class="qprog"><div class="t" id="qProgT">' + qtyProgHTML() + '</div>' +
+    '<div class="qbar-b"><i id="qProgB" style="width:' + Math.round(ent / S.dishes.length * 100) + '%"></i></div></div>';
+  out += '<div class="qsearch"><span class="qi">' + icon('search', 18) + '</span>' +
+    '<input id="qSearch" type="search" placeholder="دوّر باسم الطبق أو باسم الكاشير" autocomplete="off"></div>';
+  out += '<div class="sec-title">كمية كل طبق اتباع</div>';
+  out += '<div id="qList">' + qtyRowsHTML('') + '</div>';
+  if (!ent) {
+    out += '<div class="hint" style="margin:12px 4px">اكتب الكمية جنب كل طبق. «صفر» للطبق اللي مبيعش، و«Enter» بينقلك للطبق اللي بعده.</div>';
+  }
+  out += '<div class="qfoot"><button class="btn primary" data-act="go" data-screen="owner">' + icon('pdf', 19) + 'ورقة المالك</button></div>';
+  out += '<button class="btn ghost" style="margin-top:10px" data-act="aliases">' + icon('hash', 18) +
+    'أسامي الكاشير' + (S.aliases && S.aliases.length ? ' (' + fmt(S.aliases.length) + ')' : '') + '</button>';
+  return out;
+}
+
+function viewQty() {
+  if (!S.dishes.length) {
+    return qtyDateRow() + setupPanelHTML() +
+      '<div class="foot-note">الأسامي من تقرير مبيعات الصنف زي ما هي، والأسعار والتكاليف منك. مفيش أي مبالغ من التقرير.</div>';
+  }
+  var out = qtyDateRow();
+  out += '<div class="seg qseg">' +
+    '<button data-act="qtyMode" data-mode="paste" aria-pressed="' + (qtyMode === 'paste' ? 'true' : 'false') + '">لصق التقرير</button>' +
+    '<button data-act="qtyMode" data-mode="manual" aria-pressed="' + (qtyMode === 'manual' ? 'true' : 'false') + '">إدخال سريع</button>' +
+    '</div>';
+  out += (qtyMode === 'paste') ? pastePanelHTML() : manualPanelHTML();
+  out += cmpHTML();
+  out += '<div class="foot-note">الكتابة بتتحفظ لوحدها على الجهاز. كل اللي بيتسجل هنا كميات — مفيش مبالغ من تقرير مبيعات الصنف.</div>';
+  return out;
+}
+
+/* تحديث صف واحد بدون إعادة رسم الشاشة (عشان المؤشر مايتنقلش) */
+function paintQtyRow(id) {
+  var d = findDish(id);
+  if (!d) return;
+  var v = qtyOf(qv.anchor, id);
+  var rowEl = document.querySelector('.qrow[data-did="' + id + '"]');
+  if (rowEl) {
+    rowEl.classList.toggle('on', v !== null);
+    var z = rowEl.querySelector('.qzero');
+    if (z) z.setAttribute('aria-pressed', (v !== null && v === 0) ? 'true' : 'false');
+  }
+  var h = document.getElementById('qs_' + id);
+  if (h) h.innerHTML = qtyHint(d, v);
+  var pt = document.getElementById('qProgT');
+  if (pt) pt.innerHTML = qtyProgHTML();
+  var pb = document.getElementById('qProgB');
+  if (pb) pb.style.width = Math.round(enteredCount(qv.anchor) / S.dishes.length * 100) + '%';
+}
+
+function qtyInputs() { return Array.prototype.slice.call(document.querySelectorAll('#qList .qin')); }
+function focusQtyStep(id, step) {
+  var ins = qtyInputs();
+  for (var i = 0; i < ins.length; i++) {
+    if (ins[i].getAttribute('data-id') === id) {
+      var nx = ins[i + step];
+      if (nx) { nx.focus(); try { nx.select(); } catch (e) {} }
+      return;
+    }
+  }
+}
+
+/* ---------- أسامي الكاشير ---------- */
+function openAliases() {
+  sheetTitle.textContent = 'أسامي الكاشير';
+  var al = (S.aliases || []).slice().sort(function (a, b) { return String(a.pos).localeCompare(String(b.pos), 'ar'); });
+  var list = '';
+  for (var i = 0; i < al.length; i++) {
+    var a = al[i], nm = dishName(a.dishId);
+    list += '<div class="alias"><span class="a-p">' + esc(a.pos) + '</span>' +
+      '<span class="a-ar">' + icon('arrowLeft', 14) + '</span>' +
+      '<span class="a-d">' + esc(nm || 'طبق اتمسح') + '</span>' +
+      '<button class="a-x" data-act="aliasDel" data-id="' + esc(a.id) + '" aria-label="امسح الاسم">' + icon('close', 13, 2) + '</button></div>';
+  }
+  var opts = '';
+  for (var j = 0; j < S.dishes.length; j++) {
+    opts += '<option value="' + esc(S.dishes[j].id) + '"' + (S.dishes[j].id === aliasPick ? ' selected' : '') + '>' + esc(S.dishes[j].name) + '</option>';
+  }
+  sheetBody.innerHTML =
+    '<div class="hint" style="margin-top:14px">الأساس إن أسماء الأطباق هي نفسها اللي في تقرير مبيعات الصنف، ' +
+      'فمفيش داعي لأي مطابقة. لو الكاشير نفسه غيّر اسم صنف بعد كده، سجّل الاسم الجديد هنا مرة واحدة وهيوصل لطبقك.</div>' +
+    (list || '<div class="qempty">مفيش أسامي مسجلة لسه.</div>') +
+    '<div class="sec-title" style="margin-top:22px">ضيف اسم من الكاشير</div>' +
+    '<label class="f"><span class="lb">الاسم زي ما هو في التقرير</span>' +
+      '<input class="inp" id="alPos" type="text" placeholder="مثال: شيش طوك" autocomplete="off"></label>' +
+    '<label class="f"><span class="lb">الطبق عندك</span><select class="inp" id="alDish">' + opts + '</select></label>' +
+    '<div class="err" id="alErr"></div>' +
+    '<div class="sheet-actions"><button class="btn primary" data-act="aliasAdd">' + icon('plus', 18, 2) + 'حفظ الاسم</button>' +
+    '<div style="height:8px"></div><button class="btn ghost" data-act="closeSheet">قفل</button></div><div style="height:10px"></div>';
+  openSheet();
+  setTimeout(function () { var p = document.getElementById('alPos'); if (p) p.focus(); }, 80);
+}
+
+var aliasPick = null;
+function addAlias() {
+  var p = document.getElementById('alPos'), sel = document.getElementById('alDish'), err = document.getElementById('alErr');
+  if (!p || !sel || !err) return;
+  var pos = String(p.value || '').trim();
+  if (!pos) { err.textContent = 'اكتب الاسم زي ما هو في التقرير.'; err.classList.add('on'); return; }
+  var did = sel.value;
+  aliasPick = did;
+  if (!findDish(did)) { err.textContent = 'اختار الطبق الأول.'; err.classList.add('on'); return; }
+  for (var i = 0; i < S.aliases.length; i++) {
+    if (S.aliases[i].dishId === did && normAr(S.aliases[i].pos) === normAr(pos)) {
+      err.textContent = 'الاسم ده متسجل للطبق ده بالفعل.'; err.classList.add('on'); return;
+    }
+  }
+  S.aliases.push({ id: uid(), pos: pos, dishId: did });
+  save();
+  openAliases();
+}
+function delAlias(id) {
+  S.aliases = (S.aliases || []).filter(function (a) { return a.id !== id; });
+  save();
+  openAliases();
+}
+
+/* =========================================================
+   v4c — المنيو من تقرير مبيعات الصنف: الأسامي زي ما هي مكتوبة
+   ========================================================= */
+var setup = { text: '', rows: [], note: '' };
+
+function shareTapsHTML() {
+  var v = sharePct(), out = '';
+  var opts = [0, 10, 25, 50];
+  for (var i = 0; i < opts.length; i++) {
+    out += '<button data-act="shareTap" data-v="' + opts[i] + '" aria-pressed="' + (v === opts[i] ? 'true' : 'false') + '">' + opts[i] + '%</button>';
+  }
+  return '<div class="dseg">' + out + '</div>';
+}
+function shareCardHTML() {
+  var v = sharePct();
+  return '<div class="card" style="margin-top:0">' +
+    '<div class="sec-title" style="margin:0 2px 9px">التوصيل كام من مبيعاتك؟</div>' +
+    '<div class="hint" style="margin:0 4px 12px">نسبة مبيعات التوصيل من إجمالي مبيعاتك. عليها بتتحسب عمولة تطبيق التوصيل والتغليف. لو مش عارف، بص على تقرير الشهر أو اسأل صاحب المطعم.</div>' +
+    shareTapsHTML() +
+    '<label class="f" style="margin-top:12px"><span class="lb">أو نسبة تانية %</span>' +
+      '<input class="inp num" id="sShare" type="text" inputmode="decimal" value="' + (v === null ? '' : esc(String(v))) + '" placeholder="مثال: 35"></label>' +
+    (v === null ? '<div class="hint" style="color:var(--warn)">لسه محتاج النسبة دي — من غيرها مفيش صافي.</div>' : '') +
+  '</div>';
+}
+function openShareSheet() {
+  var v = sharePct();
+  sheetTitle.textContent = 'نسبة التوصيل';
+  sheetBody.innerHTML =
+    '<div class="hint" style="margin-top:0">نسبة مبيعات التوصيل من إجمالي مبيعاتك. عليها بتتحسب عمولة تطبيق التوصيل والتغليف، والتغليف بيتخصم على كل طلب توصيل. الصالة مفيش عليها لا ده ولا ده.</div>' +
+    '<div style="height:14px"></div>' + shareTapsHTML() +
+    '<label class="f" style="margin-top:14px"><span class="lb">أو نسبة تانية %</span>' +
+      '<input class="inp num" id="sShareSheet" type="text" inputmode="decimal" value="' + (v === null ? '' : esc(String(v))) + '" placeholder="مثال: 35"></label>' +
+    '<div class="hint">لو غيّرت النسبة، الصافي في ورقة المالك بيتغير معاها.</div>' +
+    '<div class="sheet-actions">' +
+      '<button class="btn primary" data-act="shareSave">حفظ</button>' +
+      '<div style="height:8px"></div>' +
+      '<button class="btn ghost" data-act="closeSheet">إلغاء</button>' +
+    '</div><div style="height:10px"></div>';
+  openSheet();
+}
+function shareTap(v) {
+  var n = num(v);
+  if (!isFinite(n) || n < 0 || n > 100) return;
+  S.delivShare = n;
+  save();
+  if (sheet.classList.contains('on')) closeSheet();
+  render();
+}
+function paintSharePressed() {
+  var v = sharePct(), btns = document.querySelectorAll('[data-act="shareTap"]');
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(num(btns[i].getAttribute('data-v')) === v));
+}
+function setupPanelHTML() {
+  if (!setup.rows.length) {
+    return shareCardHTML() + `<div class='banner info' style='margin-top:12px'><span class='bi'>` + icon('info', 18) + `</span><div>` +
+      `<b>أسامي الأطباق بتتاخد من التقرير زي ما هي</b>` +
+      `كل اسم هنا هو نفسه اللي في تقرير مبيعات الصنف — من غير ترجمة ومن غير تعديل. كده كل كمية بترجع لنفس الصنف بالظبط، ` +
+      `ومفيش اسم بيتخمن، ومفيش رقم بيتحسب على طبق غلط.</div></div>` +
+      `<div class='card' style='margin-top:0'>` +
+      `<div class='sec-title' style='margin:0 2px 9px'>الصق تقرير مبيعات الصنف</div>` +
+      `<textarea class='ptxt' id='sText' placeholder='الصق التقرير هنا: سطر لكل صنف، فيه اسم الصنف والكمية'>` + esc(setup.text) + `</textarea>` +
+      `<div class='hint'>التطبيق هيقرا الأصناف ويعمل منيوك منها. بعد كده بتكتب سعر البيع وتكلفة المكونات لكل صنف مرة واحدة.</div>` +
+      `<button class='btn primary' style='margin-top:12px' data-act='setupParse'>` + icon('hash', 18) + `اقرأ التقرير واعمل المنيو</button>` +
+      (setup.note ? `<div class='hint' style='color:var(--warn)'>` + esc(setup.note) + `</div>` : '') +
+      `</div>`;
+  }
+  var ready = 0;
+  for (var k = 0; k < setup.rows.length; k++) if (num(setup.rows[k].price) > 0) ready++;
+  var body = '';
+  for (var i = 0; i < setup.rows.length; i++) {
+    var r = setup.rows[i];
+    body += `<div class='prow'>` +
+      `<div class='pr-h'><span class='pr-n'>` + esc(r.name) + `</span>` +
+      (r.qty !== null ? `<span class='pr-qn'>×` + fmt(r.qty, Number.isInteger(r.qty) ? 0 : 1) + `</span>` : '') +
+      `<button class='pr-x' data-act='setupDel' data-i='` + i + `' aria-label='شيل السطر'>` + icon('close', 13, 2) + `</button></div>` +
+      `<div class='pr-2'>` +
+        `<label class='pr-f'><span>سعر البيع (ج.م)</span>` +
+          `<input class='pr-q' type='text' inputmode='decimal' data-f='price' data-i='` + i + `' value='` + esc(r.price == null ? '' : String(r.price)) + `'></label>` +
+        `<label class='pr-f'><span>تكلفة المكونات (ج.م)</span>` +
+          `<input class='pr-q' type='text' inputmode='decimal' data-f='cost' data-i='` + i + `' value='` + esc(r.cost == null ? '' : String(r.cost)) + `'></label>` +
+      `</div></div>`;
+  }
+  return `<div class='qprog'><div class='t'><b>` + fmt(setup.rows.length) + `</b> صنف في التقرير` +
+    `<span class='sm'><b id='sReady'>` + fmt(ready) + `</b> جاهز بسعر</span></div></div>` +
+    body +
+    `<div class='hint' style='margin:10px 4px'>لو عايز اسم تاني لطبق، امسح السطر بتاعه قبل الحفظ، وبعد كده ضيف الطبق من شاشة الأطباق بالاسم اللي يعجبك.</div>` +
+    `<div class='hint' style='margin:6px 4px'>الكميات اللي في التقرير ده هتتسجل على ` + dayLabel(qv.anchor) + ` لوحدها.</div>` +
+    `<div class='qfoot'><button class='btn primary' data-act='setupSave'>` + icon('check', 19) + `احفظ المنيو</button></div>` +
+    `<button class='btn ghost' style='margin-top:10px' data-act='setupBack'>رجوع للنص</button>`;
+}
+
+function doSetupParse() {
+  var ta = document.getElementById('sText');
+  if (ta) setup.text = ta.value;
+  var rows = parseReport(setup.text);
+  if (!rows.length) {
+    setup.note = 'مقدرتش أطلع أصناف من النص ده. اتأكد إن كل سطر فيه اسم الصنف والكمية.';
+    render();
+    return;
+  }
+  setup.note = '';
+  setup.rows = rows.map(function (r) { return { name: r.name, qty: r.qty, price: null, cost: null }; });
+  render();
+}
+
+function setupReadyCount() {
+  var n = 0;
+  for (var i = 0; i < setup.rows.length; i++) if (num(setup.rows[i].price) > 0) n++;
+  return n;
+}
+
+function saveSetup() {
+  if (!shareOK()) { openShareSheet(); return; }
+  var made = 0, skipped = 0, qtySaved = 0;
+  for (var i = 0; i < setup.rows.length; i++) {
+    var r = setup.rows[i];
+    var price = num(r.price);
+    if (!(price > 0)) { skipped++; continue; }
+    var cost = num(r.cost);
+    var q = num(S.quickQ) > 0 ? num(S.quickQ) : 8;
+    var qVv = r2(q * num(S.delivShare) / 100), qDv = r2(q - qVv);
+    var d = {
+      id: uid(), name: String(r.name), ch: 'both',
+      priceDine: price, priceDeliv: price,
+      qD: qDv, qV: qVv, ex: false, quick: true,
+      ing: [{ id: uid(), name: 'المكونات (إجمالي)', qty: 1, unit: 'قطعة', price: cost }]
+    };
+    S.dishes.push(d);
+    made++;
+    if (r.qty !== null && r.qty >= 0) { setQty(qv.anchor, d.id, r.qty); qtySaved++; }
+  }
+  if (!made) { toast('اكتب سعر البيع لصنف واحد على الأقل'); return; }
+  save();
+  setup = { text: '', rows: [], note: '' };
+  toast('اتعمل ' + fmt(made) + ' طبق بأسماء التقرير' + (qtySaved ? ' · واتسجلت كميات ' + fmt(qtySaved) + ' صنف' : ''));
+  qtyMode = 'manual';
+  S.screen = qtySaved ? 'owner' : 'dishes';
+  render();
+}
+
+/* =========================================================
+   v4b — قراءة تقرير مبيعات الصنف (اسم الصنف + الكمية بس)
+   ========================================================= */
+var qtyMode = 'paste';
+var paste = { text: '', rows: [], learn: true };
+
+function numVal(s) {
+  var t = String(s == null ? '' : s)
+    .replace(/[٠-٩]/g, function (c) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); })
+    .replace(/[^\d.,\-]/g, '').replace(/,/g, '');
+  var v = parseFloat(t);
+  return isFinite(v) ? v : null;
+}
+function isNumCell(s) {
+  var t = String(s == null ? '' : s).trim()
+    .replace(/[٠-٩]/g, function (c) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); })
+    .replace(/[^\d.,\-]/g, '');
+  return /\d/.test(t) && /^[-+]?\d[\d,]*(\.\d+)?$/.test(t);
+}
+function bestNum(list) {
+  var best = null, bestScore = 1e9;
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i], sc = (c.i || 0) * 0.15;
+    if (c.v === null) continue;
+    if (/,/.test(c.s)) sc += 60;
+    if (/\.\d{2}$/.test(c.s) && !/\.00$/.test(c.s)) sc += 8;
+    if (c.v >= 500) sc += 40;
+    if (c.v < 0) sc += 100;
+    if (c.i === 0 && list.length > 1) sc += 5;
+    if (sc < bestScore) { bestScore = sc; best = c; }
+  }
+  return best;
+}
+function cleanName(n) {
+  var s = String(n == null ? '' : n).replace(/[\t|;•·]+/g, ' ').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^\s*\d{1,3}\s*[.)\-–]\s*/, '');
+  s = s.replace(/^\d{1,3}\s+(?=\D)/, '');
+  s = s.replace(/^[-–—:،,*\s]+/, '').replace(/[-–—:،,*\s]+$/, '');
+  return s.trim();
+}
+function parseInline(s) {
+  var re = /[-+]?\d[\d,]*(?:\.\d+)?/g, m, list = [];
+  while ((m = re.exec(s)) !== null) {
+    list.push({ i: list.length, v: numVal(m[0]), s: m[0], start: m.index, end: m.index + m[0].length });
+  }
+  if (!list.length) return null;
+  var pick = bestNum(list);
+  if (!pick) return null;
+  var name = cleanName(s.slice(0, pick.start));
+  if (!name) name = cleanName(s.slice(pick.end));
+  return { name: name, qty: pick.v };
+}
+function parseLine(raw) {
+  var s = String(raw == null ? '' : raw).replace(/\u00A0/g, ' ').replace(/[•·]/g, ' ').trim();
+  if (!s) return null;
+  var cells = s.split(/\t+|\s*\|\s*|\s*;\s*|\s{2,}/).map(function (c) { return c.trim(); }).filter(function (c) { return c !== ''; });
+  var name = '', qty = null;
+  if (cells.length > 1) {
+    var nums = [];
+    for (var i = 0; i < cells.length; i++) if (isNumCell(cells[i])) nums.push({ i: i, v: numVal(cells[i]), s: cells[i] });
+    var pick = bestNum(nums);
+    if (pick) {
+      qty = pick.v;
+      var before = cells.slice(0, pick.i).join(' ');
+      name = cleanName(before) || cleanName(cells.slice(pick.i + 1).join(' '));
+    }
+  }
+  if (qty === null || !name) {
+    var inl = parseInline(s);
+    if (inl) { if (!name) name = inl.name; if (qty === null) qty = inl.qty; }
+  }
+  if (!name || qty === null || !(qty >= 0)) return null;
+  return { name: name, qty: qty };
+}
+var SKIP_WORDS = ['الاجمالي', 'اجمالي', 'المجموع', 'مجموع', 'total', 'grand', 'subtotal', 'sum', 'net', 'vat', 'tax',
+  'ضريبه', 'خدمه', 'service', 'صافي', 'خصم', 'discount', 'item', 'items', 'صنف', 'الصنف', 'الكميه', 'كميه', 'name', 'qty'];
+function parseReport(text) {
+  var lines = String(text || '').split(/\r?\n/), out = [], seen = {};
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i].trim();
+    if (!raw) continue;
+    if (/\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}/.test(raw)) continue;
+    if (/\d{1,2}:\d{2}/.test(raw)) continue;
+    if (!/[A-Za-z\u0600-\u06FF]/.test(raw)) continue;
+    var low = normAr(raw), skip = false;
+    for (var w = 0; w < SKIP_WORDS.length; w++) {
+      if (low === SKIP_WORDS[w] || low.indexOf(SKIP_WORDS[w] + ' ') === 0) { skip = true; break; }
+    }
+    if (skip) continue;
+    var p = parseLine(raw);
+    if (!p) continue;
+    if (!/[A-Za-z\u0600-\u06FF]{2}/.test(p.name)) continue;
+    var key = normAr(p.name);
+    if (!key) continue;
+    if (seen[key] !== undefined) { out[seen[key]].qty = r2(out[seen[key]].qty + p.qty); continue; }
+    seen[key] = out.length;
+    out.push({ name: p.name, qty: p.qty, dishId: matchDishId(p.name) || '' });
+  }
+  return out;
+}
+
+function matchDishId(name) {
+  var n = normAr(name);
+  if (!n) return null;
+  var i, d;
+  for (i = 0; i < S.dishes.length; i++) if (normAr(S.dishes[i].name) === n) return S.dishes[i].id;
+  for (i = 0; i < (S.aliases || []).length; i++) if (normAr(S.aliases[i].pos) === n) return S.aliases[i].dishId;
+  for (i = 0; i < (S.aliases || []).length; i++) {
+    var a = normAr(S.aliases[i].pos);
+    if (a && (n.indexOf(a) >= 0 || a.indexOf(n) >= 0)) return S.aliases[i].dishId;
+  }
+  for (i = 0; i < S.dishes.length; i++) {
+    d = normAr(S.dishes[i].name);
+    if (d && (n.indexOf(d) >= 0 || d.indexOf(n) >= 0)) return S.dishes[i].id;
+  }
+  return null;
+}
+
+function dishOptions(sel) {
+  var out = '<option value=""' + (!sel ? ' selected' : '') + '>— اختار الطبق —</option>';
+  for (var i = 0; i < S.dishes.length; i++) {
+    out += '<option value="' + esc(S.dishes[i].id) + '"' + (S.dishes[i].id === sel ? ' selected' : '') + '>' + esc(S.dishes[i].name) + '</option>';
+  }
+  return out;
+}
+
+function pastePanelHTML() {
+  var out = '';
+  if (!paste.rows.length) {
+    out += '<div class="card" style="margin-top:12px">' +
+      '<div class="sec-title" style="margin:0 2px 9px">الصق تقرير مبيعات الصنف</div>' +
+      '<textarea class="ptxt" id="pText" placeholder="الصق التقرير هنا: سطر لكل صنف، فيه اسم الصنف والكمية">' + esc(paste.text) + '</textarea>' +
+      '<div class="hint">اسم الصنف والكمية بس. أي أعمدة فلوس في التقرير التطبيق بيتجاهلها.</div>' +
+      '<button class="btn primary" style="margin-top:12px" data-act="pasteParse">' + icon('hash', 18) + 'اقرأ التقرير</button>' +
+      (paste.note ? '<div class="hint" style="color:var(--warn)">' + esc(paste.note) + '</div>' : '') +
+      '</div>';
+    return out;
+  }
+  var matched = 0;
+  for (var i = 0; i < paste.rows.length; i++) if (paste.rows[i].dishId) matched++;
+  var body = '';
+  for (var j = 0; j < paste.rows.length; j++) {
+    var r = paste.rows[j];
+    body += '<div class="prow' + (r.dishId ? '' : ' miss') + '">' +
+      '<div class="pr-h"><span class="pr-n">' + esc(r.name) + '</span>' +
+      '<input class="pr-q" type="text" inputmode="numeric" data-i="' + j + '" value="' + esc(String(r.qty)) + '" aria-label="الكمية">' +
+      '<button class="pr-x" data-act="pasteDel" data-i="' + j + '" aria-label="شيل السطر">' + icon('close', 13, 2) + '</button></div>' +
+      '<select class="pr-s" data-i="' + j + '">' + dishOptions(r.dishId) + '</select>' +
+      '</div>';
+  }
+  out += '<div class="qprog"><div class="t"><b>' + fmt(paste.rows.length) + '</b> صنف في التقرير' +
+    '<span class="sm">' + fmt(matched) + ' متطابق · ' + fmt(paste.rows.length - matched) + ' محتاج اختيار</span></div></div>';
+  out += body;
+  out += '<label class="psave"><input type="checkbox" id="pLearn"' + (paste.learn ? ' checked' : '') + '>' +
+    '<span>احفظ أسامي الأصناف دي كأسامي كاشير للأطباق، عشان تتعرف عليها لوحدها المرة الجاية</span></label>';
+  out += '<div class="qfoot"><button class="btn primary" data-act="pasteSave">' + icon('check', 19) + 'احفظ الكميات في ' + shortLabel(qv.anchor) + '</button></div>';
+  out += '<button class="btn ghost" style="margin-top:10px" data-act="pasteBack">رجوع للنص</button>';
+  return out;
+}
+
+function doParse() {
+  var ta = document.getElementById('pText');
+  paste.text = ta ? ta.value : paste.text;
+  var rows = parseReport(paste.text);
+  if (!rows.length) {
+    paste.note = 'مقدرتش أطلع أصناف من النص ده. اتأكد إن كل سطر فيه اسم الصنف والكمية.';
+    render();
+    return;
+  }
+  paste.note = '';
+  paste.rows = rows;
+  render();
+}
+
+function savePaste() {
+  var saved = 0, skipped = 0, learned = 0;
+  var learn = document.getElementById('pLearn');
+  var doLearn = learn ? learn.checked : false;
+  for (var i = 0; i < paste.rows.length; i++) {
+    var r = paste.rows[i];
+    if (!r.dishId || !findDish(r.dishId) || !(r.qty >= 0)) { skipped++; continue; }
+    setQty(qv.anchor, r.dishId, r.qty);
+    saved++;
+    if (doLearn && normAr(r.name) !== normAr(dishName(r.dishId))) {
+      var dup = false;
+      for (var j = 0; j < S.aliases.length; j++) {
+        if (S.aliases[j].dishId === r.dishId && normAr(S.aliases[j].pos) === normAr(r.name)) dup = true;
+      }
+      if (!dup) { S.aliases.push({ id: uid(), pos: r.name, dishId: r.dishId }); learned++; }
+    }
+  }
+  if (!saved) {
+    toast('مفيش صف متطابق — اختار الطبق لكل سطر الأول');
+    return;
+  }
+  if (learned) save();
+  paste = { text: '', rows: [], learn: true };
+  qtyMode = 'manual';
+  render();
+  toast('اتحفظت كميات ' + fmt(saved) + ' صنف' + (skipped ? ' · ' + fmt(skipped) + ' سطر مش متطابق' : ''));
+}
+
+/* ---------- المقارنة ---------- */
+function cmpRow(label, a, b, unit, dec) {
+  var d = r2(a - b);
+  var cls = d > 0 ? 'up' : (d < 0 ? 'dn' : '');
+  var sign = d > 0 ? '+' : '';
+  return '<div class="rw"><div>' + label + '</div>' +
+    '<div>' + (a === null ? '—' : fmt(a, dec)) + '</div>' +
+    '<div>' + (b === null ? '—' : fmt(b, dec)) + '</div>' +
+    '<div class="' + cls + '">' + (d === 0 ? '—' : sign + fmt(d, dec)) + (unit ? ' ' + unit : '') + '</div></div>';
+}
+function cmpHTML() {
+  var t = todayKey(), y = addDays(t, -1);
+  var wk = rangeKeys(addDays(t, -6), t), pw = rangeKeys(addDays(t, -13), addDays(t, -7));
+  var rt = realTotals([t]), ry = realTotals([y]);
+  var rw = realTotals(wk), rp = realTotals(pw);
+  var any = rt.entered || ry.entered || rw.entered || rp.entered;
+  var out = '<div class="sec-title">المقارنة</div>';
+  if (!any) {
+    return out + '<div class="card"><div class="hint" style="margin:0">لسه مفيش كميات مسجلة. أول ما تسجل يومين، هنا هتشوف النهاردة قصاد امبارح، والأسبوع ده قصاد اللي فاته — بالجنيه وبعدد الأطباق.</div></div>';
+  }
+  out += '<div class="cmp"><div class="hd"><div></div><div>النهاردة</div><div>امبارح</div><div>الفرق</div></div>' +
+    cmpRow('صافي الربح (ج.م)', rt.entered ? rt.net : null, ry.entered ? ry.net : null, '', 0) +
+    cmpRow('عدد الأطباق', rt.entered ? rt.qty : null, ry.entered ? ry.qty : null, '', 0) +
+    '</div>';
+  out += '<div class="cmp" style="margin-top:10px"><div class="hd"><div></div><div>الأسبوع ده</div><div>اللي فات</div><div>الفرق</div></div>' +
+    cmpRow('صافي الربح (ج.م)', rw.entered ? rw.net : null, rp.entered ? rp.net : null, '', 0) +
+    cmpRow('عدد الأطباق', rw.entered ? rw.qty : null, rp.entered ? rp.qty : null, '', 0) +
+    '</div>';
+  out += '<div class="hint" style="margin:8px 4px">الأسبوع = آخر 7 أيام. الأرقام من الكميات المسجلة بس، واليوم اللي من غير كمية مش داخل في الحساب.</div>';
+  return out;
+}
+
+/* =========================================================
+   v4b — ورقة المالك + التصدير
+   ========================================================= */
+function recMonthly(rec) {
+  var rng = qvRange();
+  var real = dishReal(rec.d, rng.keys);
+  if (real.entered && rng.days > 0) {
+    var pd = (rec.ch === 'dine' ? real.qD : real.qV) / rng.days;
+    return { perDay: pd, month: r2(rec.gainPer * pd * num(S.days)), real: true };
+  }
+  return { perDay: num(rec.q), month: r2(rec.gainPer * num(rec.q) * num(S.days)), real: false };
+}
+
+/* الصافي لو كانت نسبة التوصيل كذا — من غير ما نلمس اختياره */
+function netAtShare(sh) {
+  var keep = S.delivShare;
+  S.delivShare = sh;
+  var t = realTotals(qvRange().keys);
+  S.delivShare = keep;
+  return t.net;
+}
+function ownerData() {
+  var rng = qvRange();
+  var real = realTotals(rng.keys);
+  var est = totals();
+  var useReal = real.entered > 0 && !qv.est;
+  var list = [], net = 0, qty = 0, bd = null;
+  if (useReal) {
+    for (var i = 0; i < real.rows.length; i++) {
+      var r = real.rows[i];
+      if (!r.entered) continue;
+      list.push({ name: r.name, qty: r.qty, net: r.net });
+    }
+    net = real.net; qty = real.qty;
+    bd = { rev: real.revenue, food: real.food, comm: real.commission, pack: real.pack, oh: real.oh, impliedShare: null };
+  } else {
+    for (var j = 0; j < est.rows.length; j++) {
+      var e = est.rows[j];
+      list.push({ name: e.name, qty: r2(e.q * num(S.days)), net: e.monthNet });
+    }
+    net = est.net; qty = r2(est.qD + est.qV);
+    bd = { rev: est.revenue, food: est.food, comm: est.commission, pack: est.pack, oh: est.oh,
+      impliedShare: (est.revD + est.revV) > 0 ? r2(est.revV / (est.revD + est.revV) * 100) : null };
+  }
+  var top = list.filter(function (x) { return x.net > 0; })
+    .sort(function (a, b) { return b.net - a.net; }).slice(0, 3);
+  var loss = list.filter(function (x) { return x.net < 0; })
+    .sort(function (a, b) { return a.net - b.net; }).slice(0, 3);
+  return { rng: rng, real: useReal, top: top, loss: loss, net: net, qty: qty, bd: bd,
+    entered: real.entered, count: real.count, split: useReal ? real.split : est.split };
+}
+
+function ownerAction() {
+  var recs = allRecs(), best = null, bestM = 0;
+  for (var i = 0; i < recs.length; i++) {
+    var mm = recMonthly(recs[i]);
+    if (mm.month > bestM) { bestM = mm.month; best = recs[i]; }
+  }
+  if (!best) return null;
+  var txt = '';
+  if (best.type === 'price') {
+    txt = 'ارفع سعر «' + best.d.name + '» ' + (best.ch === 'dine' ? 'في الصالة' : 'في التوصيل') +
+      ' من ' + money(best.c.price) + ' لـ ' + money(best.newPrice);
+  } else if (best.type === 'portion') {
+    txt = 'قلل مكونات «' + best.d.name + '» بنسبة ' + pct(best.cutPct);
+  } else {
+    txt = (best.ch === 'deliv' ? 'شيل «' + best.d.name + '» من التوصيل بس' : 'شيل «' + best.d.name + '» من الصالة');
+  }
+  var m2 = recMonthly(best);
+  return { text: txt, month: m2.month, real: m2.real };
+}
+
+function ownerSheetHTML(isPrint) {
+  var o = ownerData();
+  var act = ownerAction();
+  var chip = o.real ? '<span class="rchip real">حقيقي</span>' : '<span class="rchip est">تقديري</span>';
+  var topRows = '';
+  for (var i = 0; i < o.top.length; i++) {
+    var x = o.top[i];
+    topRows += '<div class="o-row"><span class="n">' + esc(x.name || 'من غير اسم') + '</span>' +
+      '<span class="q">×' + fmt(x.qty, Number.isInteger(x.qty) ? 0 : 1) + '</span>' +
+      '<span class="v pos">+' + fmtMoney(x.net) + '</span></div>';
+  }
+  if (!topRows) topRows = '<div class="o-none">مفيش طبق رابح في الفترة دي.</div>';
+  var lossRows = '';
+  for (var j = 0; j < o.loss.length; j++) {
+    var y = o.loss[j];
+    lossRows += '<div class="o-row"><span class="n">' + esc(y.name || 'من غير اسم') + '</span>' +
+      '<span class="q">×' + fmt(y.qty, Number.isInteger(y.qty) ? 0 : 1) + '</span>' +
+      '<span class="v neg">' + fmtMoney(y.net) + '</span></div>';
+  }
+  if (!lossRows) lossRows = '<div class="o-none">مفيش طبق خاسر في الفترة دي — وده أحسن خبر.</div>';
+  var actBlock;
+  if (act) {
+    actBlock = '<div class="o-act"><div class="k">خطوة واحدة</div>' +
+      '<div class="t">' + esc(act.text) + '</div>' +
+      '<div class="v">+' + fmtMoney(act.month) + ' <span>ج.م في الشهر ' +
+      (act.real ? '— على كمياتك' : '— تقديري') + '</span></div></div>';
+  } else {
+    actBlock = '<div class="o-act"><div class="k">خطوة واحدة</div><div class="t">' +
+      (o.real ? 'مفيش طبق محتاج تدخل دلوقتي — كل الأطباق ماشية صح.' :
+        'سجّل كميات يوم كامل من تقرير مبيعات الصنف عشان الورقة تطلع بأرقام حقيقية.') + '</div></div>';
+  }
+  var sub = o.real
+    ? fmt(o.qty, Number.isInteger(o.qty) ? 0 : 1) + ' طبق اتباع · من تقرير مبيعات الصنف' +
+      (o.count > o.entered ? ' · ' + fmt(o.count - o.entered) + ' طبق من غير كمية' : '')
+    : 'أرقام تقديرية على عدد الطلبات اللي كتبه صاحب المطعم';
+  var sheetHead = '<div class="o-top"><div class="o-brand"><span class="dot">' + icon('dish', 15) + '</span>مذاق</div>' +
+    '<div class="o-date">' + (o.real ? (o.rng.days === 1 ? dayLabel(o.rng.from) : rangeLabel(o.rng)) : 'تقدير شهري') + '</div></div>' +
+    '<div class="o-title">ربح منيو ' + esc(S.restaurant || 'المطعم') + ' ' +
+    (o.real ? ('في ' + (o.rng.days === 1 ? 'اليوم ده' : 'الفترة دي')) : 'في الشهر') + '</div>';
+  if (!shareOK()) {
+    var gross = r2(o.bd.rev - o.bd.food);
+    return '<div class="osheet" id="ownerSheet">' + sheetHead +
+      '<div class="o-hero"><div class="o-k">الربح قبل المصاريف ' + chip + '</div>' +
+      '<div class="o-v' + (gross < 0 ? ' neg' : '') + '"><span class="n">' + fmtMoney(gross) + '</span><span class="u">ج.م</span></div>' +
+      '<div class="o-s">' + sub + '</div>' +
+      '<div class="o-bd">' +
+        '<div class="r"><span>البيع</span><b>' + fmtMoney(o.bd.rev) + '</b></div>' +
+        '<div class="r"><span>تكلفة المكونات</span><b>−' + fmtMoney(o.bd.food) + '</b></div>' +
+        '<div class="r tot"><span>= الربح قبل المصاريف</span><b>' + fmtMoney(gross) + '</b></div>' +
+      '</div></div>' +
+      '<div class="o-act" style="margin-top:22px"><div class="k">ناقص رقم واحد</div>' +
+      '<div class="t">حدد نسبة التوصيل من مبيعاتك عشان الورقة تحسب الصافي بعد العمولة والتغليف ومصاريف المكان. من غيرها مفيش صافي.</div>' +
+      (o.real ? '<div class="scn">' +
+        '<button data-act="shareTap" data-v="0"><b>0%</b><span>' + fmtMoney(netAtShare(0)) + '</span></button>' +
+        '<button data-act="shareTap" data-v="10"><b>10%</b><span>' + fmtMoney(netAtShare(10)) + '</span></button>' +
+        '<button data-act="shareTap" data-v="25"><b>25%</b><span>' + fmtMoney(netAtShare(25)) + '</span></button>' +
+        '<button data-act="shareTap" data-v="50"><b>50%</b><span>' + fmtMoney(netAtShare(50)) + '</span></button>' +
+        '</div>' : '') +
+      '</div>' +
+      '<div class="o-foot">الكميات من تقرير مبيعات الصنف، والأسعار وتكاليف المكونات من منيو المطعم في التطبيق. مفيش أي مبالغ مأخوذة من التقرير.' +
+      '<br>مذاق — أرقام من المنيو</div>' +
+      '</div>';
+  }
+  return '<div class="osheet" id="ownerSheet">' +
+    '<div class="o-top"><div class="o-brand"><span class="dot">' + icon('dish', 15) + '</span>مذاق</div>' +
+    '<div class="o-date">' + (o.real ? (o.rng.days === 1 ? dayLabel(o.rng.from) : rangeLabel(o.rng)) : 'تقدير شهري') + '</div></div>' +
+    '<div class="o-title">ربح منيو ' + esc(S.restaurant || 'المطعم') + ' ' +
+    (o.real ? ('في ' + (o.rng.days === 1 ? 'اليوم ده' : 'الفترة دي')) : 'في الشهر') + '</div>' +
+    '<div class="o-hero"><div class="o-k">صافي الربح بعد المصاريف ' + chip + '</div>' +
+    '<div class="o-v' + (o.net < 0 ? ' neg' : '') + '"><span class="n">' + fmtMoney(o.net) + '</span><span class="u">ج.م</span></div>' +
+    '<div class="o-s">' + sub + '</div>' +
+    '<div class="o-s" style="margin-top:3px">' + (o.real
+      ? 'التوصيل ' + pct(sharePct()) + ' من المبيعات — تقديرك'
+      : (o.bd.impliedShare === null ? 'التوصيل مش داخل في الحساب' : 'التوصيل ' + pct(o.bd.impliedShare) + ' من المبيعات — من أعداد الطلبات')) + '</div>' +
+    '<div class="o-bd">' +
+      '<div class="r"><span>البيع</span><b>' + fmtMoney(o.bd.rev) + '</b></div>' +
+      '<div class="r"><span>تكلفة المكونات</span><b>−' + fmtMoney(o.bd.food) + '</b></div>' +
+      '<div class="r"><span>عمولة وتغليف</span><b>−' + fmtMoney(r2(o.bd.comm + o.bd.pack)) + '</b></div>' +
+      '<div class="r"><span>مصاريف المكان</span><b>−' + fmtMoney(o.bd.oh) + '</b></div>' +
+      '<div class="r tot"><span>= صافي الربح بعد المصاريف</span><b>' + fmtMoney(o.net) + '</b></div>' +
+    '</div></div>' +
+    '<div class="o-sec">أكتر 3 أطباق بتكسب</div>' + topRows +
+    '<div class="o-sec">أكتر 3 أطباق بتخسر</div>' + lossRows +
+    actBlock +
+    '<div class="o-foot">' + (o.real
+      ? 'الكميات من تقرير مبيعات الصنف، والأسعار وتكاليف المكونات من منيو المطعم في التطبيق. التوصيل محسوب بنسبة تقديراتك لكل صنف. مفيش أي مبالغ مأخوذة من التقرير.'
+      : 'أرقام تقديرية على عدد الطلبات اللي كتبها صاحب المطعم، مش على كميات تقرير مبيعات الصنف.') +
+    '<br>مذاق — أرقام من المنيو</div>' +
+    '</div>';
+}
+
+function viewOwner() {
+  if (!S.dishes.length) {
+    return '<div class="card empty" style="margin-top:16px"><div class="big">' + icon('chart', 30) + '</div>' +
+      '<h3>مفيش منيو لسه</h3><p>ورقة المالك بتطلع من أطباقك. ضيف المنيو الأول وبعدها الورقة بتتكوّن لوحدها.</p>' +
+      '<button class="btn primary" data-act="add">' + icon('plus', 20, 2) + 'أضف طبق</button>' +
+      '<div style="height:10px"></div><button class="btn ghost" data-act="example">' + icon('spark', 18) + 'جرّب مثال</button></div>';
+  }
+  var rng = qvRange();
+  var real = realTotals(rng.keys);
+  var useReal = real.entered > 0 && !qv.est;
+  var out = '<div class="seg qseg" style="margin-top:14px">' +
+    '<button data-act="qView" data-real="1" aria-pressed="' + (useReal ? 'true' : 'false') + '">حقيقي</button>' +
+    '<button data-act="qView" data-real="0" aria-pressed="' + (useReal ? 'false' : 'true') + '">تقديري</button>' +
+    '</div>';
+  if (useReal) out += periodBar(rng);
+  out += ownerSheetHTML(false);
+  if (!shareOK()) {
+    out += '<button class="btn primary noprint" style="margin-top:12px" data-act="shareAsk">' + icon('truck', 18, 2) + 'حدد نسبة التوصيل</button>';
+  }
+  out += '<div class="otool noprint">' +
+    '<button class="btn ghost" data-act="ownerImg">' + icon('img', 18) + 'صورة</button>' +
+    '<button class="btn ghost" data-act="ownerPdf">' + icon('pdf', 18) + 'PDF</button>' +
+    '</div>';
+
+  out += '<div class="foot-note">الورقة دي للعرض على صاحب المطعم أو إرسالها واتساب. الأرقام كلها من التطبيق — مفيش أي مبالغ من تقرير مبيعات الصنف.</div>';
+  return out;
+}
+
+/* ---------- تصدير ---------- */
+function toast(msg) {
+  var t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.className = 'on';
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function () { t.className = ''; }, 3000);
+}
+
+function exportOwnerImage() {
+  var node = document.getElementById('ownerSheet');
+  if (!node) return;
+  var css = '';
+  var st = document.querySelector('style');
+  if (st) css = st.textContent.replace(/:root\s*\{/, '.ox{');
+  var W = 390;
+  var H = Math.ceil(node.getBoundingClientRect().height) + 56;
+  var body = new XMLSerializer().serializeToString(node);
+  var inner = '<div xmlns="http://www.w3.org/1999/xhtml" class="ox" ' +
+    'style="width:' + W + 'px;background:#eef0f4;padding:14px 12px 30px;box-sizing:border-box;' +
+    'font-family:-apple-system,\'Noto Sans Arabic\',Tahoma,Arial,sans-serif">' +
+    '<style><![CDATA[' + css + ']]></style>' + body + '</div>';
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + (H + 28) + '" viewBox="0 0 ' + W + ' ' + (H + 28) + '">' +
+    '<foreignObject x="0" y="0" width="' + W + '" height="' + (H + 28) + '">' +
+    inner + '</foreignObject></svg>';
+  var img = new Image();
+  img.onload = function () {
+    try {
+      var scale = 2;
+      var cv = document.createElement('canvas');
+      cv.width = W * scale;
+      cv.height = (H + 28) * scale;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#eef0f4';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.drawImage(img, 0, 0, W, H + 28);
+      var url = cv.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ورقة-المالك-' + qv.anchor + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast('الصورة جاهزة — دور عليها في التنزيلات');
+    } catch (e) {
+      toast('المتصفح منع الصورة — استخدم PDF');
+    }
+  };
+  img.onerror = function () { toast('مش قادر أعمل الصورة — استخدم PDF'); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
 /* =========================================================
    الطباعة — الورق مفيش فيه طي: المصفوفة كاملة والتفصيل كامل
    ========================================================= */
@@ -1567,7 +2951,7 @@ function buildPrint() {
   var d = new Date();
   var dateStr = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
   var out = '<div class="p-h"><div><h1>' + (S.restaurant ? esc(S.restaurant) : 'منيو المطعم') + '</h1>' +
-    '<div class="sub">ملخص ربحية المنيو — صالة وتوصيل · مذاق · ' + dateStr + '</div></div>' +
+    '<div class="sub">ملخص ربحية المنيو — صالة وتوصيل · مذاق · ' + dateStr + ' · أرقام تقديرية على عدد الطلبات</div></div>' +
     '<div class="sub">مصاريف المكان ' + pct(ohTotal()) + ' · عمولة توصيل ' + pct(num(S.comm)) +
     ' · تغليف ' + money(packCost()) + ' · ' + fmt(S.days) + ' يوم/شهر</div></div>';
 
@@ -1698,17 +3082,17 @@ function ingRowHTML(it) {
   for (var i = 0; i < UNITS.length; i++) {
     opts += '<option value="' + UNITS[i] + '"' + (it.unit === UNITS[i] ? ' selected' : '') + '>' + UNITS[i] + '</option>';
   }
-  return '<div class="ing" data-iid="' + esc(it.id) + '">' +
+  return '<div class="ing" data-iid="' + esc(it.id) + '" data-u="' + esc(it.unit) + '">' +
     '<div class="r1">' +
       '<input class="inp" data-f="iname" type="text" placeholder="اسم المكوّن (لحمة، رز، جبنة)" value="' + esc(it.name) + '">' +
       '<button class="del" data-act="delIng" aria-label="امسح المكوّن">' + icon('close', 16, 2) + '</button>' +
     '</div>' +
     '<div class="r2">' +
-      '<input class="inp num" data-f="qty" type="text" inputmode="decimal" placeholder="الكمية" value="' + esc(it.qty) + '">' +
+      '<input class="inp num" data-f="qty" type="text" inputmode="decimal" placeholder="الكمية (' + esc(it.unit) + ')" value="' + esc(it.qty) + '">' +
       '<select class="inp" data-f="unit">' + opts + '</select>' +
-      '<input class="inp num" data-f="iprice" type="text" inputmode="decimal" placeholder="سعر الوحدة" value="' + esc(it.price) + '">' +
+      '<input class="inp num" data-f="iprice" type="text" inputmode="decimal" placeholder="سعر ال' + basisLabel(it.unit) + '" value="' + esc(it.price) + '">' +
     '</div>' +
-    '<div class="res"><span>تكلفة المكوّن = الكمية × سعر الوحدة</span><b data-cost>0 ج.م</b></div>' +
+    '<div class="res"><span data-calc>الكمية × سعر ال' + basisLabel(it.unit) + '</span><b data-cost>0 ج.م</b></div>' +
   '</div>';
 }
 
@@ -1750,8 +3134,8 @@ function formHTML(d, ing) {
     '</div>' +
     '<div class="hint">عدد الطلبات في اليوم هو اللي بيحول الربح الشهري. لو مش عارفه بالظبط، حط تقدير تقريبي وعدّله بعدين.</div>' +
     '<div class="sec-title" style="margin-top:20px">المكونات</div>' +
-    '<div class="hint" style="margin-top:0">اكتب الكمية وسعر الوحدة اللي بتشتري بيها: لو الكيلو لحمة بـ 320 جنيه، اكتب الكمية <span class="num">0.25</span> والوحدة «كجم» وسعر الوحدة <span class="num">320</span>.</div>' +
-    '<div class="ing-hd"><span>الكمية</span><span>الوحدة</span><span>سعر الوحدة (ج.م)</span></div>' +
+    '<div class="hint" style="margin-top:0">اكتب الكمية بالجرام أو الملي، وسعر الكيلو أو اللتر. 250 جم لحمة بسعر كيلو 320 = 80 جنيه — التحويل بيحصل لوحده، مش هتكتب كسور.</div>' +
+    '<div class="ing-hd"><span>الكمية</span><span>الوحدة</span><span>السعر (ج.م)</span></div>' +
     '<div id="ingList">' + list + '</div>' +
     '<div style="height:10px"></div>' +
     '<button class="btn ghost" data-act="addIng">' + icon('plus', 18, 2) + 'أضف مكوّن</button>' +
@@ -1776,10 +3160,11 @@ function openDish(id) {
   if (d) {
     for (var j = 0; j < d.ing.length; j++) {
       var x = d.ing[j];
-      ing.push({ id: x.id, name: x.name, qty: x.qty ? String(x.qty) : '', unit: x.unit, price: x.price ? String(x.price) : '' });
+      var u0 = (UNITS.indexOf(x.unit) >= 0) ? x.unit : 'قطعة';
+      ing.push({ id: x.id, name: x.name, qty: x.qty ? String(x.qty) : '', unit: u0, price: x.price ? String(x.price) : '' });
     }
   }
-  if (!ing.length) ing = [{ id: uid(), name: '', qty: '', unit: 'كجم', price: '' }];
+  if (!ing.length) ing = [{ id: uid(), name: '', qty: '', unit: 'جم', price: '' }];
   sheetTitle.textContent = d ? 'تعديل طبق' : 'طبق جديد';
   sheetBody.innerHTML = formHTML(d, ing);
   openSheet();
@@ -1805,7 +3190,7 @@ function readRows() {
 function formNumbers() {
   var rows = readRows();
   var cost = 0;
-  for (var i = 0; i < rows.length; i++) cost += num(rows[i].qty) * num(rows[i].price);
+  for (var i = 0; i < rows.length; i++) cost += ingCost(rows[i]);
   var pd = document.getElementById('fPriceDine');
   var pv = document.getElementById('fPriceDeliv');
   return {
@@ -1848,9 +3233,16 @@ function updateFormCalc() {
   var rows = readRows();
   var els = sheetBody.querySelectorAll('.ing');
   for (var i = 0; i < els.length && i < rows.length; i++) {
-    var c = r2(num(rows[i].qty) * num(rows[i].price));
+    var c = ingCost(rows[i]);
     var b = els[i].querySelector('[data-cost]');
     if (b) b.textContent = money(c);
+    var f = els[i].querySelector('[data-calc]');
+    if (f) {
+      var u = rows[i].unit, q = num(rows[i].qty), pr = num(rows[i].price);
+      f.textContent = (q > 0 && pr > 0)
+        ? fmt(q, Number.isInteger(q) ? 0 : 2) + ' ' + u + ' × ' + fmt(pr, Number.isInteger(pr) ? 0 : 2) + ' ' + perWord(basisLabel(u))
+        : 'الكمية × سعر ال' + basisLabel(u);
+    }
   }
   var n = formNumbers();
   var box = document.getElementById('calcBox');
@@ -1904,7 +3296,7 @@ function saveDish() {
   var ing = rows.map(function (r) {
     return { id: r.id, name: String(r.name).trim() || 'مكوّن', qty: num(r.qty), unit: r.unit, price: num(r.price) };
   });
-  var cost = r2(ing.reduce(function (s, i) { return s + i.qty * i.price; }, 0));
+  var cost = r2(ing.reduce(function (s, i) { return s + ingCost(i); }, 0));
   if (cost <= 0) {
     if (!confirm('تكلفة المكونات صفر. الطبق هيظهر بنسبة تكلفة 0% وده مش حقيقي. تحب تحفظ برضه؟')) return;
   }
@@ -1948,6 +3340,9 @@ function openSettings() {
       '<label class="f"><span class="lb">عمولة التوصيل %</span><input class="inp num" id="sComm" type="text" inputmode="decimal" value="' + esc(String(num(S.comm))) + '"></label>' +
       '<label class="f"><span class="lb">تغليف لكل طلب توصيل (ج.م)</span><input class="inp num" id="sPack" type="text" inputmode="decimal" value="' + esc(String(num(S.pack))) + '"></label>' +
     '</div>' +
+    '<label class="f" style="margin-top:10px"><span class="lb">التوصيل % من المبيعات</span>' +
+      '<input class="inp num" id="sSharePct" type="text" inputmode="decimal" placeholder="مثال: 25" value="' + (shareOK() ? esc(String(num(S.delivShare))) : '') + '"></label>' +
+    '<div class="hint">نسبة مبيعات التوصيل من إجمالي مبيعاتك. هي اللي بتحدد قد إيه من كل كمية بيتحسب عليها عمولة وتغليف. من غيرها مفيش صافي في ورقة المالك.</div>' +
     '<div class="hint">العمولة بتتحسب على سعر التوصيل بس، والتغليف مبلغ ثابت على كل طلب توصيل. الصالة مفيش عليها لا ده ولا ده.</div>' +
     '<div class="sec-title" style="margin-top:22px">الحساب</div>' +
     '<div class="two">' +
@@ -1985,6 +3380,11 @@ function saveSettings() {
   var comm = num(document.getElementById('sComm').value);
   var pack = num(document.getElementById('sPack').value);
   var qq = num(document.getElementById('sQuickQ').value);
+  var shEl2 = document.getElementById('sSharePct');
+  var shRaw = shEl2 ? String(shEl2.value).trim() : '';
+  var shVal = shRaw === '' ? null : num(shRaw);
+  if (shVal !== null && (!isFinite(shVal) || shVal < 0 || shVal > 100)) shVal = null;
+  S.delivShare = shVal;
   if (!(qq > 0)) qq = 8;
   if (!(t > 0) || t >= 100) t = 35;
   if (!(d > 0) || d > 31) d = 30;
@@ -2008,33 +3408,33 @@ function saveSettings() {
 function exampleDishes() {
   return [
     { ex: true, id: uid(), name: 'كفتة مشوية', ch: 'both', priceDine: 180, priceDeliv: 180, qD: 8, qV: 6, ing: [
-      { id: uid(), name: 'لحمة مفرومة', qty: 0.25, unit: 'كجم', price: 320 },
-      { id: uid(), name: 'بصل', qty: 0.05, unit: 'كجم', price: 25 },
-      { id: uid(), name: 'بهارات', qty: 0.01, unit: 'كجم', price: 400 },
-      { id: uid(), name: 'عيش بلدي', qty: 2, unit: 'رغيف', price: 2 }
+      { id: uid(), name: 'لحمة مفرومة', qty: 250, unit: 'جم', price: 320 },
+      { id: uid(), name: 'بصل', qty: 50, unit: 'جم', price: 25 },
+      { id: uid(), name: 'بهارات', qty: 10, unit: 'جم', price: 400 },
+      { id: uid(), name: 'عيش بلدي', qty: 2, unit: 'قطعة', price: 2 }
     ] },
     { ex: true, id: uid(), name: 'رز معمر', ch: 'both', priceDine: 45, priceDeliv: 45, qD: 20, qV: 15, ing: [
-      { id: uid(), name: 'رز', qty: 0.15, unit: 'كجم', price: 28 },
-      { id: uid(), name: 'لبن', qty: 0.1, unit: 'لتر', price: 30 },
-      { id: uid(), name: 'سمنة', qty: 0.02, unit: 'كجم', price: 180 },
-      { id: uid(), name: 'قشطة', qty: 0.03, unit: 'كجم', price: 140 }
+      { id: uid(), name: 'رز', qty: 150, unit: 'جم', price: 28 },
+      { id: uid(), name: 'لبن', qty: 100, unit: 'مل', price: 30 },
+      { id: uid(), name: 'سمنة', qty: 20, unit: 'جم', price: 180 },
+      { id: uid(), name: 'قشطة', qty: 30, unit: 'جم', price: 140 }
     ] },
     { ex: true, id: uid(), name: 'نص فرخة مشوية', ch: 'both', priceDine: 140, priceDeliv: 140, qD: 10, qV: 8, ing: [
-      { id: uid(), name: 'فرخة', qty: 0.6, unit: 'كجم', price: 85 },
-      { id: uid(), name: 'توابل', qty: 0.01, unit: 'كجم', price: 300 },
-      { id: uid(), name: 'عيش بلدي', qty: 1, unit: 'رغيف', price: 2 }
+      { id: uid(), name: 'فرخة', qty: 600, unit: 'جم', price: 85 },
+      { id: uid(), name: 'توابل', qty: 10, unit: 'جم', price: 300 },
+      { id: uid(), name: 'عيش بلدي', qty: 1, unit: 'قطعة', price: 2 }
     ] },
     { ex: true, id: uid(), name: 'طحينة وسلطة', ch: 'both', priceDine: 20, priceDeliv: 20, qD: 25, qV: 20, ing: [
-      { id: uid(), name: 'طحينة', qty: 0.03, unit: 'كجم', price: 90 },
-      { id: uid(), name: 'خضار', qty: 0.05, unit: 'كجم', price: 20 },
-      { id: uid(), name: 'ليمون', qty: 0.02, unit: 'كجم', price: 40 }
+      { id: uid(), name: 'طحينة', qty: 30, unit: 'جم', price: 90 },
+      { id: uid(), name: 'خضار', qty: 50, unit: 'جم', price: 20 },
+      { id: uid(), name: 'ليمون', qty: 20, unit: 'جم', price: 40 }
     ] },
     { ex: true, id: uid(), name: 'مكرونة بشاميل', ch: 'both', priceDine: 75, priceDeliv: 75, qD: 6, qV: 5, ing: [
-      { id: uid(), name: 'مكرونة', qty: 0.12, unit: 'كجم', price: 30 },
-      { id: uid(), name: 'لحمة مفرومة', qty: 0.08, unit: 'كجم', price: 320 },
-      { id: uid(), name: 'لبن', qty: 0.15, unit: 'لتر', price: 30 },
-      { id: uid(), name: 'دقيق', qty: 0.02, unit: 'كجم', price: 20 },
-      { id: uid(), name: 'جبنة رومي', qty: 0.04, unit: 'كجم', price: 260 }
+      { id: uid(), name: 'مكرونة', qty: 120, unit: 'جم', price: 30 },
+      { id: uid(), name: 'لحمة مفرومة', qty: 80, unit: 'جم', price: 320 },
+      { id: uid(), name: 'لبن', qty: 150, unit: 'مل', price: 30 },
+      { id: uid(), name: 'دقيق', qty: 20, unit: 'جم', price: 20 },
+      { id: uid(), name: 'جبنة رومي', qty: 40, unit: 'جم', price: 260 }
     ] }
   ];
 }
@@ -2105,13 +3505,25 @@ document.addEventListener('click', function (e) {
     togglePanel(el, body);
     return;
   }
-  if (act === 'print') { document.getElementById('print-area').innerHTML = buildPrint(); window.print(); return; }
+  if (act === 'print') {
+    document.getElementById('print-area').innerHTML = (S.screen === 'owner') ? ownerSheetHTML(true) : buildPrint();
+    window.print(); return;
+  }
   if (act === 'settings') { openSettings(); return; }
+  if (act === 'shareTap') { shareTap(el.getAttribute('data-v')); return; }
+  if (act === 'shareAsk') { openShareSheet(); return; }
+  if (act === 'shareSave') {
+    var shEl = document.getElementById('sShareSheet');
+    var shv = shEl ? String(shEl.value).trim() : '';
+    if (shv === '') { closeSheet(); render(); return; }
+    shareTap(shv);
+    return;
+  }
   if (act === 'closeSheet') { closeSheet(); return; }
   if (act === 'setCh') { setCh(el.getAttribute('data-ch')); return; }
   if (act === 'addIng') {
     var rows = readRows();
-    rows.push({ id: uid(), name: '', qty: '', unit: 'كجم', price: '' });
+    rows.push({ id: uid(), name: '', qty: '', unit: 'جم', price: '' });
     rerenderIngs(rows);
     var list = sheetBody.querySelectorAll('.ing');
     if (list.length) { var inp = list[list.length - 1].querySelector('[data-f="iname"]'); if (inp) inp.focus(); }
@@ -2134,6 +3546,53 @@ document.addEventListener('click', function (e) {
     save(); render(); return;
   }
   if (act === 'wipe') { wipeAll(); return; }
+
+  /* كميات اليوم */
+  if (act === 'qPrev') {
+    qv.anchor = addDays(qv.anchor, -(qv.mode === '30' ? 30 : (qv.mode === '7' ? 7 : 1)));
+    render(); return;
+  }
+  if (act === 'qNext') {
+    if (qv.anchor >= todayKey()) return;
+    var stepN = qv.mode === '30' ? 30 : (qv.mode === '7' ? 7 : 1);
+    var nk = addDays(qv.anchor, stepN);
+    qv.anchor = nk > todayKey() ? todayKey() : nk;
+    render(); return;
+  }
+  if (act === 'qMode') { qv.mode = el.getAttribute('data-mode'); render(); return; }
+  if (act === 'qView') { qv.est = el.getAttribute('data-real') === '0'; render(); return; }
+  if (act === 'qZero') {
+    setQty(qv.anchor, id, 0);
+    var zi = document.getElementById('qi_' + id);
+    if (zi) zi.value = '0';
+    paintQtyRow(id);
+    focusQtyStep(id, 1);
+    return;
+  }
+  if (act === 'aliases') { openAliases(); return; }
+  if (act === 'qtyMode') { qtyMode = el.getAttribute('data-mode'); render(); return; }
+  if (act === 'pasteParse') { doParse(); return; }
+  if (act === 'pasteBack') { paste.rows = []; paste.note = ''; render(); return; }
+  if (act === 'setupParse') { doSetupParse(); return; }
+  if (act === 'setupBack') { setup.rows = []; setup.note = ''; render(); return; }
+  if (act === 'setupSave') { saveSetup(); return; }
+  if (act === 'setupDel') {
+    var si = parseInt(el.getAttribute('data-i'), 10);
+    setup.rows.splice(si, 1);
+    render();
+    return;
+  }
+  if (act === 'pasteSave') { savePaste(); return; }
+  if (act === 'pasteDel') {
+    var pi = parseInt(el.getAttribute('data-i'), 10);
+    paste.rows.splice(pi, 1);
+    render();
+    return;
+  }
+  if (act === 'ownerImg') { exportOwnerImage(); return; }
+  if (act === 'ownerPdf') { document.getElementById('print-area').innerHTML = ownerSheetHTML(true); window.print(); return; }
+  if (act === 'aliasAdd') { addAlias(); return; }
+  if (act === 'aliasDel') { delAlias(id); return; }
 
   /* وضع العميل */
   if (act === 'client') { openClient(); return; }
@@ -2166,8 +3625,57 @@ document.addEventListener('click', function (e) {
 
 /* الحساب المباشر وانت بتكتب */
 document.addEventListener('input', function (e) {
-  if (!sheet.classList.contains('on')) return;
   var t = e.target;
+  if (t && t.classList && t.classList.contains('qin')) {
+    var did = t.getAttribute('data-id');
+    var raw = String(t.value || '')
+      .replace(/[٠-٩]/g, function (ch) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)); })
+      .replace(/[^\d.]/g, '');
+    if (raw !== t.value) t.value = raw;
+    setQty(qv.anchor, did, raw === '' ? null : raw);
+    paintQtyRow(did);
+    return;
+  }
+  if (t && t.id === 'qSearch') {
+    var ql = document.getElementById('qList');
+    if (ql) ql.innerHTML = qtyRowsHTML(t.value);
+    return;
+  }
+  if (t && t.id === 'sText') { setup.text = t.value; return; }
+  if (t && t.id === 'sShare') {
+    var sv = String(t.value || '').replace(/[^\d.]/g, '');
+    if (sv !== t.value) t.value = sv;
+    S.delivShare = sv === '' ? null : num(sv);
+    if (S.delivShare !== null && (!isFinite(S.delivShare) || S.delivShare < 0 || S.delivShare > 100)) S.delivShare = null;
+    save(); paintSharePressed(); return;
+  }
+  if (t && t.getAttribute && t.getAttribute('data-f') && t.classList && t.classList.contains('pr-q')) {
+    var fi = parseInt(t.getAttribute('data-i'), 10);
+    if (setup.rows[fi]) {
+      setup.rows[fi][t.getAttribute('data-f')] = t.value;
+      var rd = document.getElementById('sReady');
+      if (rd) rd.textContent = fmt(setupReadyCount());
+    }
+    return;
+  }
+  if (!sheet.classList.contains('on')) return;
+  if (t.getAttribute && t.getAttribute('data-f') === 'unit') {
+    var rowEl = t.closest('.ing');
+    var oldU = rowEl ? rowEl.getAttribute('data-u') : '';
+    var newU = t.value;
+    var qEl = rowEl ? rowEl.querySelector('[data-f="qty"]') : null;
+    var qv0 = qEl ? num(qEl.value) : 0;
+    if (qv0 > 0) {
+      if (oldU === 'جم' && newU === 'كجم') qv0 = r2(qv0 / 1000);
+      else if (oldU === 'كجم' && newU === 'جم') qv0 = r2(qv0 * 1000);
+      else if (oldU === 'مل' && newU === 'لتر') qv0 = r2(qv0 / 1000);
+      else if (oldU === 'لتر' && newU === 'مل') qv0 = r2(qv0 * 1000);
+    }
+    var cur = readRows();
+    for (var ci = 0; ci < cur.length; ci++) if (cur[ci].id === rowEl.getAttribute('data-iid')) cur[ci].qty = qv0 > 0 ? String(qv0) : '';
+    rerenderIngs(cur);
+    return;
+  }
   if ((t.closest && t.closest('.ing')) || t.id === 'fPriceDine' || t.id === 'fPriceDeliv' || t.id === 'fQD' || t.id === 'fQV') {
     if (document.getElementById('calcBox')) updateFormCalc();
   }
@@ -2180,13 +3688,55 @@ document.addEventListener('input', function (e) {
 });
 
 window.addEventListener('beforeprint', function () {
-  document.getElementById('print-area').innerHTML = buildPrint();
+  document.getElementById('print-area').innerHTML = (S.screen === 'owner') ? ownerSheetHTML(true) : buildPrint();
+});
+
+/* ---------- كميات اليوم: الكتابة والتقليب بين الأطباق ---------- */
+document.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (!t || !t.classList || !t.classList.contains('qin')) return;
+  if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); focusQtyStep(t.getAttribute('data-id'), 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); focusQtyStep(t.getAttribute('data-id'), -1); }
+});
+document.addEventListener('focusin', function (e) {
+  var t = e.target;
+  if (t && t.classList && t.classList.contains('qin')) { try { t.select(); } catch (err) {} }
+});
+document.addEventListener('click', function (e) {
+  var r = (e.target && e.target.closest) ? e.target.closest('.qrow') : null;
+  if (!r) return;
+  if (e.target.closest('button') || e.target.closest('input')) return;
+  var inp = r.querySelector('.qin');
+  if (inp) { inp.focus(); try { inp.select(); } catch (err) {} }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t && t.id === 'qDate' && t.value) { qv.anchor = (t.value > todayKey()) ? todayKey() : t.value; render(); }
+  if (t && t.id === 'pLearn') { paste.learn = !!t.checked; return; }
+  if (t && t.classList && t.classList.contains('pr-s')) {
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    if (paste.rows[i]) {
+      paste.rows[i].dishId = t.value;
+      var rowEl = t.closest('.prow');
+      if (rowEl) rowEl.classList.toggle('miss', !t.value);
+    }
+    return;
+  }
+  if (t && t.classList && t.classList.contains('pr-q')) {
+    var k = parseInt(t.getAttribute('data-i'), 10);
+    if (paste.rows[k]) paste.rows[k].qty = num(t.value);
+  }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t && t.id === 'pText') { paste.text = t.value; }
 });
 
 /* ---------- بداية ---------- */
 bindClientInputs();
 render();
 </script>
+
 <script>
 /* تسجيل عامل الخدمة — لو فشل لأي سبب، التطبيق بيكمل عادي */
 (function () {
